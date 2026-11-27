@@ -1,0 +1,346 @@
+---
+// GlitchBrush product page
+// Copy is taken from the App Store listing draft (GlitchBrush repo:
+// docs/release/app-store-listing.md). Do not add features that are not there.
+
+import GlitchBrushLayout from '../../layouts/GlitchBrushLayout.astro';
+
+// Empty until the app is live on the App Store.
+// Empty → shows "近日公開（App Store）"; non-empty → shows a store link.
+const APP_STORE_URL = '';
+
+const metaDescription =
+  'GlitchBrush は、写真の「塗ったところだけ」にグリッチ効果をかける iPhone / iPad 向け写真加工アプリです。RGBシフト・データシフト・ソート・ノイズの 4 つの効果を、指でなぞった範囲だけにかけられます。';
+
+const steps = [
+  '写真を選ぶ',
+  '指でなぞって、グリッチさせたい場所を塗る',
+  '効果と強さを選ぶ',
+  '書き出して保存・共有',
+];
+
+const effects = [
+  { name: 'RGBシフト', desc: '色のチャンネルをずらして色ズレを作ります' },
+  { name: 'データシフト', desc: '行ごとにずらして、データが壊れたような見た目にします' },
+  { name: 'ソート', desc: 'ピクセルを並べ替えて、流れるような模様にします' },
+  { name: 'ノイズ', desc: 'ざらついたノイズを重ねます' },
+];
+
+const points = [
+  '塗った範囲だけに効果がかかります。写真の元データは書き換えません',
+  '戻す・やり直すができます',
+  '効果は無料で重ねがけできます',
+  '写真は端末の中だけで処理します。外部には送信しません',
+];
+
+const freeFeatures = [
+  '4 つの効果を使って書き出し（ソートの強さは弱めまで）',
+  '効果の重ねがけ',
+];
+
+const proFeatures = [
+  'ソートを最大の強さで',
+  '高解像度・劣化なしで書き出し',
+  '範囲ごとに別の効果',
+  '境界をぼかす',
+  '効果の組み合わせを保存、ランダム',
+];
+
+const screenshots = [
+  {
+    src: '/images/glitchbrush/screen-import.jpg',
+    alt: 'GlitchBrush の起動画面。「写真の塗ったところだけをグリッチ」の説明と「写真を選ぶ」ボタン',
+    caption: '写真を選んで始める',
+  },
+  {
+    src: '/images/glitchbrush/screen-editor.jpg',
+    alt: '編集画面。写真の一部にだけRGBシフトがかかり、下に効果の種類・強さ・ぼかし・筆の太さの操作が並ぶ',
+    caption: '塗ったところだけにグリッチ',
+  },
+  {
+    src: '/images/glitchbrush/screen-paywall.jpg',
+    alt: 'GlitchBrush Pro の購入画面。Pro で使える機能の一覧と「購入を復元」ボタン',
+    caption: 'Pro は買い切り',
+  },
+];
+---
+
+<GlitchBrushLayout title="GlitchBrush — 塗ったところだけグリッチ加工" ogDescription={metaDescription}>
+  <!-- Hero -->
+  <section class="gb-hero">
+    <div class="gb-container gb-hero__inner">
+      <div class="gb-hero__copy">
+        <p class="gb-eyebrow">iPhone / iPad Photo App</p>
+        <h1 class="gb-hero__title">
+          <span class="gb-hero__logo gb-split">GlitchBrush</span>
+          <span class="gb-hero__sub">塗ったところだけ、グリッチ。</span>
+        </h1>
+        <p class="gb-hero__lead">
+          GlitchBrush は、写真の「塗ったところだけ」にグリッチ効果をかける写真加工アプリです。
+          指でなぞった部分だけが、RGBシフト・データシフト・ソート・ノイズでグリッチします。
+        </p>
+        <div class="gb-hero__actions">
+          {APP_STORE_URL ? (
+            <a href={APP_STORE_URL} class="gb-btn gb-btn--primary" target="_blank" rel="noopener">
+              App Store でダウンロード
+            </a>
+          ) : (
+            <span class="gb-pill">近日公開（App Store）</span>
+          )}
+          <a href="/glitchbrush/support/" class="gb-btn">サポート</a>
+        </div>
+      </div>
+      <figure class="gb-hero__shot">
+        <img
+          src="/images/glitchbrush/screen-editor.jpg"
+          alt="編集画面。写真の一部にだけRGBシフトがかかっている"
+          width="552"
+          height="1200"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="gb-section" aria-labelledby="gb-howto">
+    <div class="gb-container">
+      <p class="gb-eyebrow">How it works</p>
+      <h2 id="gb-howto" class="gb-heading gb-split">使い方</h2>
+      <ol class="gb-steps">
+        {steps.map((step, i) => (
+          <li class="gb-card gb-reveal">
+            <span class="gb-steps__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Effects -->
+  <section class="gb-section" aria-labelledby="gb-effects">
+    <div class="gb-container">
+      <p class="gb-eyebrow">4 Effects</p>
+      <h2 id="gb-effects" class="gb-heading gb-split">4 つのグリッチ効果</h2>
+      <div class="gb-grid">
+        {effects.map((effect) => (
+          <div class="gb-card gb-reveal">
+            <h3>{effect.name}</h3>
+            <p>{effect.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="gb-section" aria-labelledby="gb-screens">
+    <div class="gb-container">
+      <p class="gb-eyebrow">Screens</p>
+      <h2 id="gb-screens" class="gb-heading gb-split">画面</h2>
+      <div class="gb-shots">
+        {screenshots.map((shot) => (
+          <figure class="gb-shots__item gb-reveal">
+            <img src={shot.src} alt={shot.alt} width="552" height="1200" loading="lazy" />
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Points -->
+  <section class="gb-section" aria-labelledby="gb-points">
+    <div class="gb-container">
+      <p class="gb-eyebrow">Details</p>
+      <h2 id="gb-points" class="gb-heading gb-split">こだわり</h2>
+      <div class="gb-card gb-reveal">
+        <ul class="gb-list">
+          {points.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro -->
+  <section class="gb-section" aria-labelledby="gb-plans">
+    <div class="gb-container">
+      <p class="gb-eyebrow">Free / Pro</p>
+      <h2 id="gb-plans" class="gb-heading gb-split">無料版と Pro</h2>
+      <div class="gb-plans">
+        <div class="gb-card gb-reveal">
+          <h3>無料版</h3>
+          <p>無料で、塗ってグリッチさせて書き出すところまで使えます。</p>
+          <ul class="gb-list gb-plans__list">
+            {freeFeatures.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="gb-card gb-card--pro gb-reveal">
+          <h3>Pro <span class="gb-plans__tag">買い切り</span></h3>
+          <p>一度の購入でずっと使えます。月額や自動更新はありません。</p>
+          <ul class="gb-list gb-plans__list">
+            {proFeatures.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="gb-section gb-links" aria-label="関連ページ">
+    <div class="gb-container gb-links__inner">
+      <a href="/glitchbrush/support/" class="gb-btn">サポート・よくある質問</a>
+      <a href="/glitchbrush/privacy/" class="gb-btn">プライバシーポリシー</a>
+    </div>
+  </section>
+</GlitchBrushLayout>
+
+<style>
+  /* Hero */
+  .gb-hero {
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+  }
+  .gb-hero__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .gb-hero__inner { grid-template-columns: 1.2fr 0.8fr; }
+  }
+  .gb-hero__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .gb-hero__logo {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .gb-hero__sub {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+    color: var(--gb-paper-dim);
+  }
+  .gb-hero__lead {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    color: var(--gb-paper-dim);
+  }
+  .gb-hero__actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .gb-hero__shot {
+    margin: 0;
+    justify-self: center;
+    position: relative;
+    max-width: 18rem;
+  }
+  /* Offset R/B frames behind the phone shot — the visual signature */
+  .gb-hero__shot::before,
+  .gb-hero__shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    z-index: -1;
+  }
+  .gb-hero__shot::before { border: 2px solid var(--gb-red); transform: translate(-10px, 8px); opacity: 0.6; }
+  .gb-hero__shot::after { border: 2px solid var(--gb-cyan); transform: translate(10px, -8px); opacity: 0.6; }
+  .gb-hero__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    border: 1px solid var(--gb-rule);
+  }
+
+  /* Steps */
+  .gb-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .gb-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--gb-paper);
+  }
+  .gb-steps__num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--gb-cyan);
+  }
+
+  .gb-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  /* Screenshots */
+  .gb-shots {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    justify-items: center;
+  }
+  .gb-shots__item {
+    margin: 0;
+    max-width: 16rem;
+    text-align: center;
+  }
+  .gb-shots__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 1px solid var(--gb-rule);
+  }
+  .gb-shots__item figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--gb-paper-dim);
+  }
+
+  /* Plans */
+  .gb-plans {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .gb-plans__list { margin-top: 1rem; }
+  .gb-card--pro { border-color: rgba(79, 230, 238, 0.35); }
+  .gb-plans__tag {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--gb-cyan);
+    border-radius: 999px;
+    color: var(--gb-cyan);
+    vertical-align: middle;
+  }
+
+  .gb-links { padding-top: 0; }
+  .gb-links__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+</style>

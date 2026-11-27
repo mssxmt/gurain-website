@@ -1,0 +1,108 @@
+---
+// GlitchBrush privacy policy
+// Source: GlitchBrush repo docs/release/privacy-policy.md. This URL is the
+// one App Store Connect and the in-app link point to — keep the path stable.
+
+import GlitchBrushLayout from '../../layouts/GlitchBrushLayout.astro';
+
+const metaDescription =
+  'GlitchBrush のプライバシーポリシー。本アプリは利用者の情報を収集せず、写真の加工はすべて端末の中で行います。';
+---
+
+<GlitchBrushLayout title="プライバシーポリシー — GlitchBrush" ogDescription={metaDescription}>
+  <div class="gb-container gb-container--narrow gb-doc">
+    <header class="gb-doc__header">
+      <p class="gb-eyebrow">Privacy Policy</p>
+      <h1 class="gb-doc__title gb-split">プライバシーポリシー</h1>
+      <p class="gb-doc__date">制定日: 2026年11月28日</p>
+    </header>
+
+    <p class="gb-doc__intro">GlitchBrush（以下「本アプリ」）は、利用者の情報を収集しません。</p>
+
+    <div class="gb-doc__sections">
+      <section class="gb-card">
+        <h2>収集する情報</h2>
+        <p>
+          本アプリは、個人情報・利用状況・端末識別子を収集せず、開発者のサーバーへ送信もしません。解析ツールや広告は組み込んでおらず、利用者を追跡することもありません。
+        </p>
+      </section>
+
+      <section class="gb-card">
+        <h2>写真の扱い</h2>
+        <ul class="gb-list">
+          <li>編集する写真は、利用者が写真選択画面で選んだものだけを読み込みます。</li>
+          <li>写真の加工はすべて端末の中で行い、外部に送信しません。</li>
+          <li>編集した写真は、利用者が「写真に保存」を選んだときに限り写真ライブラリへ追加します。この保存のために、写真ライブラリへの追加の許可を求めます。</li>
+          <li>利用者が「共有」を選んだときに限り、利用者が選んだ共有先へ書き出した画像を渡します。</li>
+        </ul>
+      </section>
+
+      <section class="gb-card">
+        <h2>端末内に保存する情報</h2>
+        <p>
+          Pro の購入状態の控えと、利用者が保存したプリセット（効果の組み合わせ）を、本アプリの領域に保存します。これらは端末の外へ送信しません。
+        </p>
+      </section>
+
+      <section class="gb-card">
+        <h2>購入について</h2>
+        <p>
+          Pro の購入は Apple が処理します。開発者は、クレジットカード番号などの決済情報を受け取りません。
+        </p>
+      </section>
+
+      <section class="gb-card">
+        <h2>第三者への提供</h2>
+        <p>本アプリは、利用者の情報を第三者へ提供しません。</p>
+      </section>
+
+      <section class="gb-card">
+        <h2>お問い合わせフォームで受け取る情報</h2>
+        <p>
+          お問い合わせフォームに利用者が入力した情報（お名前、メールアドレス、お問い合わせ内容など）は、お問い合わせへの返信のためだけに使います。
+        </p>
+        <p>
+          お問い合わせフォームは Google が提供する Google フォームを利用しています。フォームに入力した情報の取り扱いには、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google のプライバシーポリシー</a>も適用されます。
+        </p>
+      </section>
+
+      <section class="gb-card">
+        <h2>変更</h2>
+        <p>本ポリシーを変更するときは、このページで告知します。</p>
+      </section>
+
+      <section class="gb-card">
+        <h2>連絡先</h2>
+        <p>
+          本ポリシーに関するお問い合わせは、<a href="/glitchbrush/support/#contact">サポートページのお問い合わせフォーム</a>からお送りください。
+        </p>
+      </section>
+    </div>
+  </div>
+</GlitchBrushLayout>
+
+<style>
+  .gb-doc {
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .gb-doc__header { margin-bottom: 2rem; }
+  .gb-doc__title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    margin-top: 0.75rem;
+  }
+  .gb-doc__date {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--gb-ash);
+  }
+  .gb-doc__intro {
+    margin-bottom: 2rem;
+    color: var(--gb-paper);
+  }
+  .gb-doc__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

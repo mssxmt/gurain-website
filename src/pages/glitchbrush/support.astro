@@ -1,0 +1,135 @@
+---
+// GlitchBrush support page (App Store "Support URL")
+// FAQ answers are limited to what the App Store listing draft and the
+// privacy policy state — no speculative answers.
+
+import GlitchBrushLayout from '../../layouts/GlitchBrushLayout.astro';
+
+// TODO: replace with the Google Form URL before publishing
+// Empty → shows "お問い合わせフォームは準備中です" instead of a broken link.
+const INQUIRY_FORM_URL = '';
+
+const metaDescription =
+  'GlitchBrush のサポートページ。よくある質問と、お問い合わせフォームへのご案内。';
+
+const faqs = [
+  {
+    q: '写真が外部に送信されることはありますか？',
+    a: 'ありません。写真の加工はすべて端末の中で行い、外部には送信しません。編集した写真は「写真に保存」を選んだときだけ写真ライブラリへ追加し、「共有」を選んだときだけ選んだ共有先へ渡します。',
+  },
+  {
+    q: '元の写真は書き換えられますか？',
+    a: '書き換えません。効果は塗った範囲だけにかかり、写真の元データはそのまま残ります。',
+  },
+  {
+    q: '無料版ではどこまで使えますか？',
+    a: '4 つの効果（RGBシフト・データシフト・ソート・ノイズ）を使って書き出せます。ソートの強さは弱めまでです。効果の重ねがけも無料です。',
+  },
+  {
+    q: 'Pro では何ができますか？',
+    a: 'ソートを最大の強さで使えるほか、高解像度・劣化なしでの書き出し、範囲ごとに別の効果、境界をぼかす、効果の組み合わせの保存とランダムが使えます。',
+  },
+  {
+    q: 'Pro は月額課金ですか？',
+    a: 'いいえ。Pro は買い切りで、一度の購入でずっと使えます。月額や自動更新はありません。',
+  },
+  {
+    q: '購入した Pro を復元したい',
+    a: '編集画面（写真を選ぶと開きます）の下のバーにある「Pro」ボタン（王冠のアイコン）から購入画面を開き、「購入を復元」をタップしてください。',
+  },
+  {
+    q: '写真ライブラリへのアクセス許可は何に使いますか？',
+    a: '編集した写真を写真ライブラリへ保存するときに使います。写真の選択は iOS の写真ピッカーで行い、選んだ写真だけを読み込みます。',
+  },
+];
+---
+
+<GlitchBrushLayout title="サポート — GlitchBrush" ogDescription={metaDescription}>
+  <div class="gb-container gb-container--narrow gb-doc">
+    <header class="gb-doc__header">
+      <p class="gb-eyebrow">Support</p>
+      <h1 class="gb-doc__title gb-split">サポート</h1>
+      <p class="gb-doc__lead">GlitchBrush についてのよくある質問と、お問い合わせの窓口です。</p>
+    </header>
+
+    <section aria-labelledby="gb-faq">
+      <h2 id="gb-faq" class="gb-doc__h2">よくある質問</h2>
+      <div class="gb-faq">
+        {faqs.map((item) => (
+          <details class="gb-card gb-faq__item">
+            <summary class="gb-faq__q">{item.q}</summary>
+            <p class="gb-faq__a">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" class="gb-contact" aria-labelledby="gb-contact-title">
+      <h2 id="gb-contact-title" class="gb-doc__h2">お問い合わせ</h2>
+      <div class="gb-card">
+        <p>
+          上記で解決しない場合は、お問い合わせフォームからご連絡ください。入力いただいた情報は返信のためだけに使います（<a href="/glitchbrush/privacy/">プライバシーポリシー</a>）。
+        </p>
+        <div class="gb-contact__action">
+          {INQUIRY_FORM_URL ? (
+            <a href={INQUIRY_FORM_URL} class="gb-btn gb-btn--primary" target="_blank" rel="noopener">
+              お問い合わせフォームを開く
+            </a>
+          ) : (
+            <p class="gb-notice" role="status">お問い合わせフォームは準備中です</p>
+          )}
+        </div>
+      </div>
+    </section>
+  </div>
+</GlitchBrushLayout>
+
+<style>
+  .gb-doc {
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .gb-doc__header { margin-bottom: 2.5rem; }
+  .gb-doc__title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    margin-top: 0.75rem;
+  }
+  .gb-doc__lead {
+    margin-top: 1rem;
+    color: var(--gb-paper-dim);
+  }
+  .gb-doc__h2 {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .gb-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .gb-faq__item { padding-block: 1.1rem; }
+  .gb-faq__q {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gb-paper);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .gb-faq__q::-webkit-details-marker { display: none; }
+  .gb-faq__q::after {
+    content: "+";
+    font-family: var(--font-mono);
+    color: var(--gb-cyan);
+    flex-shrink: 0;
+  }
+  .gb-faq__item[open] .gb-faq__q::after {
+    content: "−";
+    color: var(--gb-red);
+  }
+  .gb-faq__a { margin-top: 0.75rem; }
+
+  .gb-contact { margin-top: 3.5rem; scroll-margin-top: 5rem; }
+  .gb-contact__action { margin-top: 1.25rem; }
+</style>

@@ -1,0 +1,291 @@
+/* ============================================================
+   GlitchBrush — "Channel Split" Theme
+   Sibling to GuRain's "Ethereal Mist" and GuRove's "Industrial
+   Groove": same glass-card / hairline / eyebrow vocabulary, moved
+   onto a dark darkroom base with R/B channel-split accents.
+   Scoped to body.glitchbrush so other products keep their themes.
+   ============================================================ */
+
+/* Google Fonts — JetBrains Mono for wordmark/labels only.
+   Japanese body text stays on the system font stack for legibility. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* ----------------------------------------------------------
+   Design tokens
+   Contrast (on --gb-ink #0b0b10): --gb-paper ~17:1,
+   --gb-paper-dim ~9.7:1, --gb-ash ~6.0:1, --gb-cyan ~13:1,
+   --gb-red ~6.5:1 — all WCAG AA for body text.
+   ---------------------------------------------------------- */
+body.glitchbrush {
+  --gb-ink: #0b0b10;
+  --gb-ink-2: #101018;
+  --gb-panel: rgba(255, 255, 255, 0.035);
+  --gb-panel-hi: rgba(255, 255, 255, 0.06);
+
+  /* Channel accents — the product IS a split of R and B channels */
+  --gb-red: #ff5a7a;
+  --gb-red-glow: rgba(255, 90, 122, 0.45);
+  --gb-cyan: #4fe6ee;
+  --gb-cyan-glow: rgba(79, 230, 238, 0.4);
+  --gb-lime: #b6ff5c; /* used sparingly: "free" marker */
+
+  --gb-paper: #ecebf3;
+  --gb-paper-dim: #b8b7c8;
+  --gb-ash: #8d8ca0;
+
+  --gb-rule: #262634;
+  --gb-rule-soft: #1a1a24;
+
+  --font-display: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+
+/* ----------------------------------------------------------
+   Base
+   ---------------------------------------------------------- */
+body.glitchbrush {
+  background:
+    radial-gradient(90% 60% at 85% -10%, rgba(79, 230, 238, 0.08) 0%, transparent 60%),
+    radial-gradient(80% 60% at 0% 10%, rgba(255, 90, 122, 0.07) 0%, transparent 55%),
+    var(--gb-ink);
+  background-attachment: fixed;
+  color: var(--gb-paper);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scanlines — a very faint CRT texture over the whole page.
+   Kept at low opacity so it never competes with text. */
+body.glitchbrush::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+body.glitchbrush ::selection {
+  background: var(--gb-cyan);
+  color: var(--gb-ink);
+}
+
+body.glitchbrush h1,
+body.glitchbrush h2,
+body.glitchbrush h3,
+body.glitchbrush h4 {
+  color: var(--gb-paper);
+  margin: 0;
+  line-height: 1.35;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+body.glitchbrush p { margin: 0; }
+
+body.glitchbrush a {
+  color: var(--gb-cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+body.glitchbrush a:hover { color: var(--gb-red); }
+
+body.glitchbrush :focus-visible {
+  outline: 2px solid var(--gb-cyan);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ----------------------------------------------------------
+   Layout primitives
+   ---------------------------------------------------------- */
+body.glitchbrush .gb-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+body.glitchbrush .gb-container--narrow { max-width: 48rem; }
+@media (min-width: 768px) {
+  body.glitchbrush .gb-container { padding-inline: 2rem; }
+}
+
+body.glitchbrush .gb-section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* Eyebrow — mono label with a split R/B tick */
+body.glitchbrush .gb-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gb-ash);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+body.glitchbrush .gb-eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gb-red) 0 50%, var(--gb-cyan) 50% 100%);
+}
+
+/* Channel-split heading — static R/B offset shadow.
+   Offset is small (2px) so glyphs stay crisp and readable. */
+body.glitchbrush .gb-split {
+  text-shadow:
+    -2px 0 var(--gb-red-glow),
+    2px 0 var(--gb-cyan-glow);
+}
+
+/* Section heading with an offset underline bar */
+body.glitchbrush .gb-heading {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  margin-top: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ----------------------------------------------------------
+   Glass card — shared vocabulary with GuRain/GuRove,
+   plus a 2px channel-split edge on the left.
+   ---------------------------------------------------------- */
+body.glitchbrush .gb-card {
+  position: relative;
+  background: var(--gb-panel);
+  border: 1px solid var(--gb-rule);
+  border-radius: 14px;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.glitchbrush .gb-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, var(--gb-red) 0 50%, var(--gb-cyan) 50% 100%);
+}
+body.glitchbrush .gb-card h2,
+body.glitchbrush .gb-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+body.glitchbrush .gb-card p,
+body.glitchbrush .gb-card li {
+  color: var(--gb-paper-dim);
+}
+body.glitchbrush .gb-card p + p { margin-top: 0.75rem; }
+
+body.glitchbrush .gb-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+body.glitchbrush .gb-list li::marker { color: var(--gb-cyan); }
+
+/* ----------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------- */
+body.glitchbrush .gb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid var(--gb-rule);
+  color: var(--gb-paper);
+  background: var(--gb-panel-hi);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+body.glitchbrush .gb-btn:hover {
+  color: var(--gb-paper);
+  border-color: var(--gb-cyan);
+  box-shadow: -2px 0 0 var(--gb-red-glow), 2px 0 0 var(--gb-cyan-glow);
+}
+body.glitchbrush .gb-btn--primary {
+  background: var(--gb-paper);
+  color: var(--gb-ink);
+  border-color: var(--gb-paper);
+}
+body.glitchbrush .gb-btn--primary:hover {
+  color: var(--gb-ink);
+  border-color: var(--gb-paper);
+}
+
+/* Small status pill, e.g. "近日公開" */
+body.glitchbrush .gb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px dashed var(--gb-ash);
+  color: var(--gb-paper-dim);
+  font-size: 0.85rem;
+}
+body.glitchbrush .gb-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gb-cyan);
+  box-shadow: 0 0 8px var(--gb-cyan-glow);
+}
+
+/* Notice box (e.g. form not ready yet) */
+body.glitchbrush .gb-notice {
+  border: 1px dashed var(--gb-red);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: var(--gb-paper);
+  background: rgba(255, 90, 122, 0.06);
+}
+
+/* ----------------------------------------------------------
+   Reveal on scroll (opt-in via .gb-reveal)
+   ---------------------------------------------------------- */
+body.glitchbrush .gb-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+body.glitchbrush .gb-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.glitchbrush .gb-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  body.glitchbrush *,
+  body.glitchbrush *::before,
+  body.glitchbrush *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
