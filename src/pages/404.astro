@@ -1,14 +1,30 @@
 ---
-// 404 Page for GuRain - Ethereal Mist Theme
-// Custom 404 error page with friendly message
+// Site-wide 404 page (MSSXMTxLAB portal chrome)
+// Cloudflare serves this one page for every missing path (wrangler.jsonc
+// "not_found_handling"), so it must not belong to a single product.
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const metaDescription = 'お探しのページが見つかりません。GuRainホームページまたはマニュアルへ戻ってください。';
+const products = [
+  { name: 'GuRain', href: '/gurain/' },
+  { name: 'GuRove', href: '/gurove/' },
+  { name: 'GlitchBrush', href: '/glitchbrush/' },
+];
+
+const metaDescription =
+  'お探しのページが見つかりません。MSSXMTxLAB のトップページか、各プロダクトのページへお戻りください。';
 ---
 
-<BaseLayout title="ページが見つかりません - GuRain">
-  <meta name="description" content={metaDescription} />
+<BaseLayout
+  title="ページが見つかりません"
+  logoText="MSSXMTxLAB"
+  logoHref="/"
+  navItems={[]}
+  footerLinks={products}
+  copyrightText="2026 MSSXMTxLAB"
+  ogDescription={metaDescription}
+  purchaseUrl=""
+>
   <div class="not-found-page">
     <div class="not-found-content">
       <!-- Background 404 -->
@@ -61,12 +77,15 @@ const metaDescription = 'お探しのページが見つかりません。GuRain�
           ホームに戻る
         </a>
 
-        <!-- Additional Links -->
-        <div class="not-found-links">
-          <a href="/gurain/manual">マニュアルを見る</a>
-          <span class="divider">|</span>
-          <a href="/gurain/disclaimer">免責事項</a>
-        </div>
+        <!-- Product Links -->
+        <nav class="not-found-links" aria-label="プロダクト">
+          {products.map((product, i) => (
+            <>
+              {i > 0 && <span class="divider" aria-hidden="true">|</span>}
+              <a href={product.href}>{product.name}</a>
+            </>
+          ))}
+        </nav>
       </div>
     </div>
   </div>
