@@ -7,46 +7,75 @@ import Hero from "../../components/Hero.astro";
 import FeatureCards from "../../components/FeatureCards.astro";
 
 const metaDescription =
-  "GuRainはmacOS対応グラニュラシンセサイザー。最大128グレイン、MIDI/Generativeモード、ADSRエンベロープ、LFOモーフィング機能。";
+  "湖の上の雲から、音を粒にして降らせるグラニュラーシンセサイザー。Mac、iPhone、iPad で、単体でも AUv3 としても鳴らせます。";
+
+// Empty until the iPhone and iPad version is on the App Store → shows a notice instead of a dead link.
+const APP_STORE_URL = "";
 ---
 
 <BaseLayout title="GuRain - グラニュラシンセサイザー" ogDescription={metaDescription}>
   <meta name="description" content={metaDescription} />
   <meta
     name="keywords"
-    content="granular, synthesizer, audio, music production, AUv3, macOS, MIDI, generative"
+    content="granular, synthesizer, audio, music production, AUv3, macOS, iOS, iPadOS, MIDI, generative"
   />
   <!-- Hero Section -->
   <Hero />
-
-  <!-- YouTube Video Section -->
-  <section class="video-section section-spacing-sm">
-    <div class="container">
-      <div class="video-wrapper">
-        <iframe
-          src="https://www.youtube.com/embed/iPiemqatJV4"
-          title="GuRain - グラニュラーシンセサイザー"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-    </div>
-  </section>
 
   <!-- App Overview Section -->
   <section class="overview-section section-spacing-sm">
     <div class="container">
       <div class="overview-content">
-        <h2 class="overview-title">GuRainについて</h2>
+        <h2 class="overview-title">雲が音を降らせる</h2>
         <p class="overview-text">
-          GuRainは、macOS専用デスクトップグラニュラーシンセサイザーです。DAWを立ち上げることなく、アプリ単体で即座にサウンドデザインを始められます。
-          音源を小さな「グレイン」というセグメントに分割し、それらを重ね合わせて音を生成するグラニュラ合成技法を採用しています。
-          最大128個のグレインを同時再生し、MIDIモードとGenerativeモードの2つの再生モードをサポートしています。
+          GuRain は、音を細かい粒（グレイン）に分けて鳴らすグラニュラーシンセサイザーです。空の雲が音の鳴る場所で、雨粒の一つ一つが、いま鳴っているグレインです。アプリだけでも鳴らせて、AUv3 に対応した音楽アプリの中でも使えます。
         </p>
       </div>
     </div>
+  </section>
+
+  <!-- Viewpoints Section -->
+  <section class="views-section section-spacing-sm">
+    <div class="container">
+      <div class="views-head">
+        <h2 class="overview-title">岸から、窓から、真上から</h2>
+        <p class="overview-text">
+          三つの場所から、同じ湖を眺められます。どこから見ても、同じ音を同じように操作できます。太陽を動かすと、昼から夜へ光が変わります。
+        </p>
+      </div>
+      <div class="views-pair">
+        <figure class="view">
+          <img
+            src="/images/gurain/window.webp"
+            alt="窓越しの湖。ガラスに雨粒が付き、向こうに夕日と街の明かりがにじむ"
+            width="1400"
+            height="875"
+            loading="lazy"
+          />
+          <figcaption>窓から。鳴った音がガラスの雨粒になる</figcaption>
+        </figure>
+        <figure class="view">
+          <img
+            src="/images/gurain/above.webp"
+            alt="真上から見た夜の湖。水底の石の上に、雨の波紋が広がる"
+            width="1400"
+            height="875"
+            loading="lazy"
+          />
+          <figcaption>真上から。水面に触れると、その場所の音が鳴る</figcaption>
+        </figure>
+      </div>
+    </div>
+    <figure class="lake-wide">
+      <img
+        src="/images/gurain/lake-wide.webp"
+        alt="操作部を隠した湖。岸の木立に日が沈み、水面に光が伸びる"
+        width="2560"
+        height="1000"
+        loading="lazy"
+      />
+      <figcaption>操作部を隠すと、湖だけになる</figcaption>
+    </figure>
   </section>
 
   <!-- Feature Cards Section -->
@@ -58,8 +87,8 @@ const metaDescription =
       <div class="requirements-content">
         <h2 class="requirements-title">システム要件</h2>
         <ul class="requirements-list">
-          <li>macOS 14以上</li>
-          <li>Apple Silicon搭載Mac（Intel Macは非対応）</li>
+          <li>Mac：macOS 14 以降、Apple シリコン搭載（Intel Mac は非対応）</li>
+          <li>iPhone・iPad：iOS 17・iPadOS 17 以降</li>
         </ul>
       </div>
     </div>
@@ -71,50 +100,30 @@ const metaDescription =
       <div class="cta-content">
         <h2 class="cta-title">始めましょう</h2>
         <p class="cta-subtitle">
-          GuRainの詳細な機能と使用方法をマニュアルで確認してください。
+          使い方はマニュアルにまとめています。
         </p>
         <div class="cta-buttons">
           <a href="/gurain/manual" class="btn btn-primary btn-lg">
             マニュアルを見る
           </a>
           <a href="https://buy.polar.sh/polar_cl_mnTvugsC3aKUzHZNFDkQBV1FQXT8UUumGD2uc43E6lx" target="_blank" class="btn btn-secondary btn-lg">
-            購入する
+            Mac 版を購入する
           </a>
+          {APP_STORE_URL && (
+            <a href={APP_STORE_URL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+              App Store で見る
+            </a>
+          )}
         </div>
+        {!APP_STORE_URL && (
+          <p class="cta-note" role="status">iPhone・iPad 版は App Store で公開準備中です</p>
+        )}
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* Video Section */
-  .video-section {
-    background: linear-gradient(
-      180deg,
-      var(--color-mist-medium) 0%,
-      var(--color-mist-lightest) 100%
-    );
-  }
-
-  .video-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 56rem;
-    margin: 0 auto;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .video-wrapper iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-
   /* Overview Section */
   .overview-section {
     background: var(--color-mist-lightest);
@@ -140,6 +149,70 @@ const metaDescription =
     line-height: 1.8;
     max-width: 60rem;
     margin: 0 auto;
+  }
+
+  /* Viewpoints Section */
+  .views-section {
+    background: var(--color-mist-lightest);
+    padding-bottom: 0;
+  }
+
+  .views-head {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .views-pair {
+    display: grid;
+    gap: var(--spacing-lg);
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .views-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* The second one hangs lower, so the two read as two places and not as a row of thumbnails. */
+    .views-pair .view:last-child {
+      margin-top: var(--spacing-2xl);
+    }
+  }
+
+  .view img,
+  .lake-wide img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .view figcaption,
+  .lake-wide figcaption {
+    margin-top: var(--spacing-xs);
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+  }
+
+  .lake-wide {
+    margin-top: var(--spacing-2xl);
+    position: relative;
+  }
+
+  .lake-wide figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--spacing-md);
+    margin: 0;
+    text-align: center;
+    color: #eef4f7;
+  }
+
+  .cta-note {
+    margin-top: var(--spacing-md);
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
   }
 
   /* Requirements Section */

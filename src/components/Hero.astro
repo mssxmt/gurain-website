@@ -25,7 +25,7 @@
         <span
           class="block text-2xl md:text-3xl lg:text-4xl text-text-secondary mt-4 font-light"
         >
-          macOSデスクトップグラニュラーシンセイザー
+          <span class="inline-block">雨を降らせる</span><span class="inline-block">グラニュラーシンセサイザー</span>
         </span>
       </h1>
 
@@ -41,9 +41,11 @@
       <div class="hero-image fade-in stagger-2">
         <div class="product-spotlight max-w-6xl w-full mx-auto">
           <img
-            src="/images/GuRain.png"
-            alt="GuRain Plugin UI Screenshot"
+            src="/images/gurain/shore.webp"
+            alt="GuRain の画面。夕方の湖の上に四つの雲が浮かび、雨が水面に波紋を作っている。下に音の操作部が並ぶ"
             class="w-full h-auto object-cover"
+            width="2000"
+            height="1250"
             loading="eager"
           />
         </div>
@@ -109,11 +111,11 @@
 
   /* Mobile responsive */
   @media (max-width: 640px) {
-    .hero-title span:first-child {
+    .hero-title > span:first-child {
       font-size: 2.5rem;
     }
 
-    .hero-title span:last-child {
+    .hero-title > span:last-child {
       font-size: 1.25rem;
     }
 
