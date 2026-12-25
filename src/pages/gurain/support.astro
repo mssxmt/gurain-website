@@ -1,0 +1,213 @@
+---
+// GuRain support page (App Store Connect "Support URL" and the app's own link)
+// The answers state only what the app does. Keep the path /gurain/support/ as it is.
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RainEffect from '../../components/RainEffect.astro';
+
+// Google Form for GuRain. Empty → shows a notice instead of a dead link.
+const INQUIRY_FORM_URL = 'https://forms.gle/2zTmWhtLooTPYBL86';
+
+const faqs = [
+  {
+    q: '音が出ません',
+    a: '操作部の左下が「MIDI」のときは、MIDI の音が届いたときだけ鳴ります。「Generative」を選ぶと、弾かなくても鳴り始めます。iPhone では、画面の下の「Global」を押すと出てきます。まだ聞こえないときは、雲の Gain と Master の Gain を上げてください。',
+  },
+  {
+    q: '操作部が消えました',
+    a: 'しばらく触らないと、操作部は水の下へ沈みます。画面のどこかに触れると戻ります。「Hide」で隠したときは、画面の下にある短い線を押してください。',
+  },
+  {
+    q: '音楽アプリの一覧に GuRain が出てきません',
+    a: 'GuRain を一度開いてから、音楽アプリを終了して開き直してください。AUv3 の音源（インストゥルメント）として出ます。',
+  },
+  {
+    q: '曲を保存すると、雲や音源も残りますか？',
+    a: '残ります。雲の配置と読み込んだ音源を、曲の中に保存します。長い音源を使うと、その分だけ曲のファイルが大きくなります。',
+  },
+  {
+    q: '読み込める音声ファイルは何ですか？',
+    a: 'WAV、AIFF、MP3、M4A です。左上の音源の名前を押して選びます。',
+  },
+  {
+    q: 'プリセットを別の端末に移せますか？',
+    a: 'プリセットの一覧から書き出すと、音源の入った .gurain ファイルになります。別の端末の GuRain で一覧を開き、「Import」から読み込んでください。読み込めるのは 50 MB までです。',
+  },
+  {
+    q: '動作環境を教えてください',
+    a: 'Mac は macOS 14 以降で、Apple シリコン搭載の機種。iPhone と iPad は iOS 17・iPadOS 17 以降です。',
+  },
+];
+
+const metaDescription = 'GuRain のサポートページ。よくある質問とお問い合わせの窓口です。';
+---
+
+<BaseLayout title="サポート - GuRain" ogDescription={metaDescription}>
+  <div class="doc-page relative">
+    <RainEffect />
+    <div class="page-header relative z-10">
+      <h1 class="page-title">サポート</h1>
+      <p class="page-subtitle">よくある質問とお問い合わせ</p>
+    </div>
+
+    <article class="doc-content relative z-10">
+      <section class="doc-section">
+        <h2>よくある質問</h2>
+        <div class="faq">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="doc-section" id="contact">
+        <h2>お問い合わせ</h2>
+        <p>
+          上の答えで解決しないときは、お問い合わせフォームからご連絡ください。入力された情報は返信のためだけに使います（<a href="/gurain/privacy/">プライバシーポリシー</a>）。
+        </p>
+        <div class="contact-action">
+          {INQUIRY_FORM_URL ? (
+            <a href={INQUIRY_FORM_URL} class="btn btn-primary" target="_blank" rel="noopener">お問い合わせフォームを開く</a>
+          ) : (
+            <p role="status">お問い合わせフォームは準備中です</p>
+          )}
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+    min-height: 100vh;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--color-text-primary);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+  }
+
+  .doc-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .doc-section {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  .doc-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .doc-section p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+  .last-updated {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+
+  .last-updated p {
+    color: var(--color-text-tertiary);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 640px) {
+    .doc-page {
+      padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .doc-section {
+      padding: var(--spacing-md);
+    }
+
+    .doc-section h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  .doc-section {
+    scroll-margin-top: 6rem;
+  }
+
+  .doc-section p a {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+  }
+
+  .faq details {
+    border-top: 1px solid rgba(45, 62, 74, 0.14);
+  }
+
+  .faq details:last-child {
+    border-bottom: 1px solid rgba(45, 62, 74, 0.14);
+  }
+
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 3.25rem;
+    padding: var(--spacing-xs) 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    font-size: 1.25rem;
+  }
+
+  .faq details[open] summary::after {
+    content: "−";
+  }
+
+  .faq details p {
+    padding-bottom: var(--spacing-md);
+  }
+
+  .contact-action {
+    margin-top: var(--spacing-md);
+  }
+</style>

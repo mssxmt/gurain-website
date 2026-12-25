@@ -1,0 +1,188 @@
+---
+// GuRain privacy policy
+// The app and App Store Connect link to this path: keep /gurain/privacy/ as it is.
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RainEffect from '../../components/RainEffect.astro';
+
+const metaDescription = 'GuRain のプライバシーポリシー。本アプリは利用者の情報を収集しません。';
+---
+
+<BaseLayout title="プライバシーポリシー - GuRain" ogDescription={metaDescription}>
+  <div class="doc-page relative">
+    <RainEffect />
+    <div class="page-header relative z-10">
+      <h1 class="page-title">プライバシーポリシー</h1>
+      <p class="page-subtitle">制定日: 2026年12月25日</p>
+    </div>
+
+    <article class="doc-content relative z-10">
+      <section class="doc-section">
+        <h2>はじめに</h2>
+        <p>
+          GuRain（以下「本アプリ」）は、利用者の情報を収集しません。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>収集する情報</h2>
+        <p>
+          個人情報や利用状況を集めず、開発者へ送信もしません。解析ツールや広告は組み込んでおらず、利用者を追跡することもありません。
+        </p>
+        <p>
+          本アプリがインターネットに接続することはありません。画面のリンクを押すと、ブラウザでこのサイトが開きます。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>読み込んだ音源と、作ったプリセット</h2>
+        <p>
+          利用者が選んだ音声ファイルは、音を鳴らすためだけに端末の中で読み込みます。プリセットと曲に保存した内容は、利用者の端末と、利用者が選んだ保存先に残ります。開発者には届きません。
+        </p>
+        <p>
+          書き出したプリセットには、音源の音声データが入ります。人に渡すときは、その音源を渡してよいか確かめてください。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>端末に残す設定</h2>
+        <p>
+          眺め、光の位置、MIDI の入力とチャンネルなどの設定を、次に開いたときのために端末の中に保存します。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>MIDI 機器</h2>
+        <p>
+          つないだ MIDI 機器の信号は、音を鳴らすためだけに使います。記録も送信もしません。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>購入について</h2>
+        <p>
+          App Store での購入は Apple が、このサイトからの Mac 版の購入は Polar が処理します。開発者は、クレジットカード番号などの決済情報を受け取りません。購入にかかわる情報の取り扱いには、それぞれのプライバシーポリシーが適用されます。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>第三者への提供</h2>
+        <p>
+          本アプリは、利用者の情報を第三者へ提供しません。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>お問い合わせで受け取る情報</h2>
+        <p>
+          お問い合わせフォームに利用者が入力した情報は、返信のためだけに使います。フォームは Google が提供する Google フォームで、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google のプライバシーポリシー</a>も適用されます。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>変更</h2>
+        <p>
+          本ポリシーを変更するときは、このページで告知します。
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>連絡先</h2>
+        <p>
+          本ポリシーについてのお問い合わせは、<a href="/gurain/support/#contact">サポートページ</a>からお送りください。
+        </p>
+      </section>
+
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+    min-height: 100vh;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--color-text-primary);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+  }
+
+  .doc-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .doc-section {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  .doc-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .doc-section p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+
+  .last-updated {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+
+  .last-updated p {
+    color: var(--color-text-tertiary);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 640px) {
+    .doc-page {
+      padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .doc-section {
+      padding: var(--spacing-md);
+    }
+
+    .doc-section h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  .doc-section p + p {
+    margin-top: var(--spacing-sm);
+  }
+
+  .doc-section a {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+  }
+</style>
