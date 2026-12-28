@@ -1,6 +1,7 @@
 ---
 // Hero Component - Ethereal Mist Theme
 // Product spotlight with animated rain and parallax effect
+import { gurain } from "../data/gurain";
 ---
 
 <section
@@ -25,7 +26,7 @@
         <span
           class="block text-2xl md:text-3xl lg:text-4xl text-text-secondary mt-4 font-light"
         >
-          macOSデスクトップグラニュラーシンセイザー
+          <span class="inline-block">雨を降らせる</span><span class="inline-block">グラニュラーシンセサイザー</span>
         </span>
       </h1>
 
@@ -37,13 +38,21 @@
         降りしきる雨のテクスチャで、音像の断片を風景へと変える。
       </p>
 
+      {!gurain.isReleased && (
+        <p class="hero-release text-text-body fade-in stagger-1">
+          {gurain.releaseDay} 公開<span class="hero-release-on">iPhone・iPad・Mac</span>
+        </p>
+      )}
+
       <!-- Product Spotlight Image -->
       <div class="hero-image fade-in stagger-2">
         <div class="product-spotlight max-w-6xl w-full mx-auto">
           <img
-            src="/images/GuRain.png"
-            alt="GuRain Plugin UI Screenshot"
+            src="/images/gurain/shore.webp"
+            alt="GuRain の画面。夕方の湖の上に四つの雲が浮かび、雨が水面に波紋を作っている。下に音の操作部が並ぶ"
             class="w-full h-auto object-cover"
+            width="2000"
+            height="1250"
             loading="eager"
           />
         </div>
@@ -51,7 +60,7 @@
 
       <!-- CTA Buttons -->
       <div
-        class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 fade-in stagger-3"
+        class="hero-cta flex flex-col flex-row-sm gap-4 justify-center items-center mt-6 fade-in stagger-3"
       >
         <a
           href="/gurain/manual"
@@ -59,13 +68,14 @@
         >
           マニュアルを見る
         </a>
-        <a
-          href="https://buy.polar.sh/polar_cl_mnTvugsC3aKUzHZNFDkQBV1FQXT8UUumGD2uc43E6lx"
-          target="_blank"
-          class="btn btn-secondary btn-lg"
-        >
-          購入する
-        </a>
+        {gurain.isReleased && (<>
+          <a href={gurain.appStoreURL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+            App Store で見る
+          </a>
+          <a href={gurain.macStoreURL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+            Mac 版を購入する
+          </a>
+        </>)}
       </div>
     </div>
   </div>
@@ -107,13 +117,25 @@
     /* No additional styles needed */
   }
 
+  .hero-release {
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-release-on {
+    display: inline-block;
+    margin: 0 0.5em;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+  }
+
   /* Mobile responsive */
   @media (max-width: 640px) {
-    .hero-title span:first-child {
+    .hero-title > span:first-child {
       font-size: 2.5rem;
     }
 
-    .hero-title span:last-child {
+    .hero-title > span:last-child {
       font-size: 1.25rem;
     }
 

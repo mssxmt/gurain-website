@@ -56,6 +56,19 @@ const { title, id } = Astro.props;
     margin-bottom: 1em;
   }
 
+  /* The base styles take every list's marks away, and with them the order of the steps. */
+  .subsection-content :global(ul) {
+    list-style: disc;
+  }
+
+  .subsection-content :global(ol) {
+    list-style: decimal;
+  }
+
+  .subsection-content :global(li)::marker {
+    color: var(--color-accent-primary);
+  }
+
   .subsection-content :global(li) {
     margin-bottom: 0.5em;
   }

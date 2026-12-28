@@ -10,25 +10,24 @@ interface Parameter {
 
 interface Props {
   parameters: Parameter[];
+  headings?: [string, string, string];
 }
 
-const { parameters } = Astro.props;
+const { parameters, headings = ["パラメータ", "範囲", "説明"] } = Astro.props;
 ---
 
 <div class="parameter-table-wrapper">
   <table class="parameter-table">
     <thead>
       <tr class="table-header">
-        <th class="table-head">パラメータ</th>
-        <th class="table-head">範囲</th>
-        <th class="table-head">説明</th>
+        {headings.map((heading) => <th class="table-head">{heading}</th>)}
       </tr>
     </thead>
     <tbody>
       {parameters.map((param, index) => (
         <tr class="table-row">
-          <td class="table-cell table-cell-code">
-            <code>{param.name}</code>
+          <td class="table-cell table-cell-name">
+            {param.name}
           </td>
           <td class="table-cell table-cell-range">
             {param.range}
@@ -68,6 +67,7 @@ const { parameters } = Astro.props;
     font-size: 0.875rem;
     color: var(--color-text-primary);
     letter-spacing: 0.025em;
+    white-space: nowrap;
     border-bottom: 2px solid var(--color-accent-subtle);
   }
 
@@ -91,13 +91,11 @@ const { parameters } = Astro.props;
     vertical-align: middle;
   }
 
-  .table-cell-code code {
-    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
-    font-size: 0.875rem;
-    color: var(--color-accent-primary);
-    background: var(--color-mist-light);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+  /* The words on the screen, not identifiers: no code face. */
+  .table-cell-name {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .table-cell-range {
@@ -123,9 +121,5 @@ const { parameters } = Astro.props;
       font-size: 0.8125rem;
     }
 
-    .table-cell-code code {
-      font-size: 0.75rem;
-      padding: 0.125rem 0.375rem;
-    }
   }
 </style>

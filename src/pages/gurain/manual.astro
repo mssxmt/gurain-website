@@ -1,6 +1,6 @@
 ---
-// Manual Page for GuRain
-// User manual with table of contents and detailed sections
+// GuRain 2.0 manual
+// Every figure and name here is what the app shows. When the app changes, change this page with it.
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ManualSection from "../../components/ManualSection.astro";
@@ -9,143 +9,163 @@ import ParameterTable from "../../components/ParameterTable.astro";
 import RainEffect from "../../components/RainEffect.astro";
 
 const metaDescription =
-  "GuRainグラニュラシンセサイザーの詳細な使用マニュアル。グローバルパラメータ、グレインエンジン、LFO機能、使用例、トラブルシューティングを網羅。";
+  "GuRain 2.0 の使い方。湖の画面、雲の動かし方、つまみの範囲、LFO、音源とプリセット、音楽アプリの中での使い方をまとめています。";
 
 const tocSections = [
   { name: "はじめに", href: "#introduction" },
-  { name: "インターフェース", href: "#interface" },
-  { name: "グローバルパラメータ", href: "#global-parameters" },
-  { name: "グレインエンジン", href: "#grain-engine" },
-  { name: "Generativeモード", href: "#generative-mode" },
-  { name: "LFO機能", href: "#lfo" },
-  { name: "使用例", href: "#examples" },
-  { name: "プリセット機能", href: "#presets" },
-  { name: "トラブルシューティング", href: "#troubleshooting" },
+  { name: "画面", href: "#interface" },
+  { name: "雲", href: "#clouds" },
+  { name: "鳴らし方", href: "#playing" },
+  { name: "LFO", href: "#lfo" },
+  { name: "全体の音", href: "#global" },
+  { name: "音源とプリセット", href: "#presets" },
+  { name: "音楽アプリの中で使う", href: "#host" },
+  { name: "音作りの例", href: "#examples" },
+  { name: "困ったときは", href: "#troubleshooting" },
 ];
 
-const globalParameters = [
+const cloudGestures = [
   {
-    name: "gain",
-    range: "0.0 - 1.0",
-    description: "マスターゲイン。全体的な出力音量を制御します。",
+    name: "左右に動かす",
+    range: "Pos",
+    description: "音源のどこを鳴らすかが変わります。画面の左端が音源の始まり、右端が終わりです。",
   },
   {
-    name: "grainPitch",
-    range: "-24.0 to +24.0 semitones",
-    description:
-      "グローバルピッチオフセット。全グレインのピッチをセミトーン単位で調整します。",
+    name: "上下に動かす",
+    range: "Density",
+    description: "上へ動かすとグレインが増え、下へ動かすと減ります。",
   },
   {
-    name: "playbackMode",
-    range: "0 = MIDI, 1 = Generative",
-    description:
-      "再生モードの切り替え。MIDIモードではMIDIノートでグレインを生成、Generativeモードでは自動生成します。",
+    name: "左右の端を引く",
+    range: "Pos ±",
+    description: "雲の幅と、鳴らす範囲が広がります。二本の指で広げても同じです。Mac では、雲の上でのスクロールやピンチでも変わります。",
   },
   {
-    name: "attackTime",
-    range: "0.001 - 2.0s",
-    description:
-      "ADSRエンベロープのアタックタイム。ノートオンから最大音量に達するまでの時間。",
-  },
-  {
-    name: "decayTime",
-    range: "0.001 - 2.0s",
-    description:
-      "ADSRエンベロープのディケイタイム。最大音量からサステインレベルに達するまでの時間。",
-  },
-  {
-    name: "sustainLevel",
-    range: "0.0 - 1.0",
-    description:
-      "ADSRエンベロープのサステインレベル。ノートが押されている間の維持音量。",
-  },
-  {
-    name: "releaseTime",
-    range: "0.001 - 5.0s",
-    description:
-      "ADSRエンベロープのリリースタイム。ノートオフから無音になるまでの時間。",
+    name: "横に払う",
+    range: "Pos",
+    description: "雲がゆっくり流れ続けます。触ると止まります。",
   },
 ];
 
-const regionParameters = [
+const cloudParameters = [
   {
-    name: "grainDensity",
-    range: "0.0 - 1.0",
-    description: "グレイン密度。グレインの生成頻度を制御します。",
+    name: "Gain",
+    range: "0〜100%",
+    description: "雲の音量です。",
   },
   {
-    name: "grainDuration",
-    range: "0.01 - 2.0s",
-    description: "グレイン持続時間。各グレインの再生時間を設定します。",
+    name: "Density",
+    range: "毎秒 0.5〜500 個",
+    description: "グレインが生まれる速さです。少ないと一粒ずつ聞こえ、多いと一続きの音になります。",
   },
   {
-    name: "grainPosition",
-    range: "0.0 - 1.0",
-    description:
-      "グレイン位置。オーディオバッファ内の再生位置（0.0 = 先頭、1.0 = 末尾）。",
+    name: "Dur",
+    range: "2 ミリ秒〜2 秒",
+    description: "グレイン一つの長さです。",
   },
   {
-    name: "pitchSpread",
-    range: "0.0 - 2.0 octaves",
-    description:
-      "ピッチスプレッド。グレインのピッチのばらつき具合をオクターブ単位で設定します。",
+    name: "Pos",
+    range: "0〜100%",
+    description: "音源のどこを鳴らすかです。0% が始まり、100% が終わりです。",
   },
   {
-    name: "positionSpread",
-    range: "0.0 - 1.0",
-    description:
-      "位置スプレッド。グレインの開始位置のばらつき具合を設定します。",
+    name: "Pitch ±",
+    range: "0〜±12 半音",
+    description: "グレインごとの音程のばらつきです。",
   },
   {
-    name: "panSpread",
-    range: "0.0 - 1.0",
-    description:
-      "パンスプレッド。グレインのステレオパンのばらつき具合を設定します。",
+    name: "Pos ±",
+    range: "0〜100%",
+    description: "グレインごとの、鳴らす場所のばらつきです。",
+  },
+  {
+    name: "Pan ±",
+    range: "0〜100%",
+    description: "グレインごとの、左右の定位のばらつきです。0% ではすべて中央で鳴ります。",
   },
 ];
 
 const lfoParameters = [
   {
-    name: "lfoTarget",
-    range:
-      "off / gain / density / duration / position / pitch / positionSpread / panSpread",
-    description: "LFO変調ターゲット。LFOで変調するパラメータを選択します。",
+    name: "Depth",
+    range: "0〜100%",
+    description: "揺らす深さです。0% では動きません。",
   },
   {
-    name: "lfoType",
-    range: "0.0 - 5.0",
-    description:
-      "LFO波形タイプ。0.0（Sine）から5.0（SineRandom）までの連続的なモーフィングが可能です。",
+    name: "Speed",
+    range: "0.001〜0.5 Hz、または 64〜0.25 拍",
+    description: "揺れの速さです。Free のときは Hz、テンポに合わせるときは一周の拍数で決めます。",
   },
   {
-    name: "lfoBpmSync",
-    range: "false / true",
-    description: "BPM同期モード。DAWのテンポに同期するかどうかを設定します。",
+    name: "Shape",
+    range: "Sine / Saw / Sqr / Sqr~ / Saw~ / Sine~",
+    description: "波の形です。押すと次の形へ進み、上下に動かすと間の形になります。~ の付く形には、不規則な動きが混ざります。",
+  },
+];
+
+const envelopeParameters = [
+  {
+    name: "A",
+    range: "1 ミリ秒〜2 秒",
+    description: "アタック。鍵盤を押してから、音がいちばん大きくなるまでの時間です。",
   },
   {
-    name: "lfoDepth",
-    range: "0.0 - 1.0",
-    description: "LFOデプス。変調の深さを制御します。",
+    name: "D",
+    range: "1 ミリ秒〜2 秒",
+    description: "ディケイ。そこから S の大きさへ下がるまでの時間です。",
   },
   {
-    name: "lfoFrequency",
-    range: "0.0 - 1.0",
-    description:
-      "LFO周波数。BPM同期モードでは16thノートから16小節までの範囲になります。",
+    name: "S",
+    range: "0〜100%",
+    description: "サステイン。鍵盤を押している間の大きさです。",
+  },
+  {
+    name: "R",
+    range: "1 ミリ秒〜5 秒",
+    description: "リリース。鍵盤を離してから、音が消えるまでの時間です。",
+  },
+];
+
+const masterParameters = [
+  {
+    name: "Pitch",
+    range: "−24〜+24 半音",
+    description: "すべての雲の音程です。0 以外のときに出る「Pitch 0」を押すと、元の高さに戻ります。",
+  },
+  {
+    name: "Gain",
+    range: "−∞〜0 dB",
+    description: "全体の音量です。プリセットを選んでも変わりません。",
+  },
+];
+
+const reverbParameters = [
+  {
+    name: "Size",
+    range: "0〜100%",
+    description: "空間の広さです。",
+  },
+  {
+    name: "Damp",
+    range: "0〜100%",
+    description: "響きの高い音が、どれだけ早く消えるかです。",
+  },
+  {
+    name: "Mix",
+    range: "0〜100%",
+    description: "響きを混ぜる量です。0% でリバーブが切れます。",
   },
 ];
 ---
 
-<BaseLayout title="GuRain 使用マニュアル" ogDescription={metaDescription}>
+<BaseLayout title="マニュアル - GuRain" ogDescription={metaDescription}>
   <meta name="description" content={metaDescription} />
   <div class="manual-page relative">
     <RainEffect />
     <!-- Page Title -->
     <div class="page-header relative z-10">
-      <h1 class="page-title">GuRain 使用マニュアル</h1>
-      <p class="page-subtitle">
-        GuRainグラニュラシンセサイザーの詳細な使用ガイド
-      </p>
+      <h1 class="page-title">マニュアル</h1>
+      <p class="page-subtitle">GuRain 2.0 の使い方</p>
     </div>
 
     <!-- Table of Contents -->
@@ -196,7 +216,7 @@ const lfoParameters = [
         const chevron = document.getElementById("toc-chevron");
         tocExpanded = !tocExpanded;
         if (tocExpanded) {
-          nav.style.maxHeight = "500px";
+          nav.style.maxHeight = "1000px";
           nav.style.opacity = "1";
           nav.classList.remove("hidden");
           chevron.classList.remove("rotate-180");
@@ -251,331 +271,280 @@ const lfoParameters = [
 
     <!-- Manual Content -->
     <article class="manual-content relative z-10">
-      <!-- Section 1: Introduction -->
       <ManualSection title="はじめに" id="introduction" sectionNumber={1}>
-        <ManualSubSection title="GuRainとは">
+        <ManualSubSection title="GuRain とは">
           <p>
-            GuRainは、macOS対応のグラニュラーシンセサイザーです。スタンドアロンアプリとしてDAWなしで単体起動できるため、Macを開けばすぐにサウンドデザインのセッションを始められます。
-            音源を小さな「グレイン」というセグメントに分割し、それらを重ね合わせて音を生成するグラニュラ合成技法を採用しています。
+            GuRain は、音を細かい粒（グレイン）に分けて鳴らすグラニュラーシンセサイザーです。画面は一つの湖で、空の雲が音の鳴る場所、雨粒の一つ一つが、いま鳴っているグレインです。
           </p>
           <p>
-            最大128個のグレインを同時再生し、MIDIモードとGenerativeモードの2つの再生モードをサポートしています。
-            また、最大8つの独立したリージョンを管理でき、それぞれのリージョンで異なるパラメータ設定が可能です。
+            アプリだけでも鳴らせます。AUv3 に対応した音楽アプリの中でも、音源（インストゥルメント）として使えます。
           </p>
         </ManualSubSection>
 
-        <ManualSubSection title="主な特徴">
+        <ManualSubSection title="動作環境">
           <ul>
-            <li>128グレインプール（√N正規化で音圧制御）</li>
-            <li>2再生モード（MIDIモードとGenerativeモード）</li>
-            <li>8リージョン対応</li>
-            <li>ADSRエンベロープ（Attack、Decay、Sustain、Release）</li>
-            <li>6種類のLFO波形連続モーフィング</li>
-            <li>BPM同期機能</li>
-            <li>58種類のグラデーションプリセット</li>
-            <li>音声反応型背景アニメーション</li>
+            <li>Mac：macOS 14 以降、Apple シリコン搭載（Intel Mac は非対応）</li>
+            <li>iPhone・iPad：iOS 17・iPadOS 17 以降</li>
           </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="システム要件">
-          <ul>
-            <li>macOS 14以上のApple Silicon搭載Mac（Intel Macは非対応）</li>
-          </ul>
-        </ManualSubSection>
-
-        <ManualSubSection title="インストール方法">
+        <ManualSubSection title="Mac へのインストール">
           <ol>
-            <li>dmgファイルをダブルクリックで開きます</li>
-            <li>開いたウィンドウでGuRain.appをApplicationsフォルダにドラッグ＆ドロップします</li>
-            <li>初回起動時に開けない場合は、右クリック（またはControl+クリック）から「開く」を選択してください</li>
+            <li>ダウンロードした dmg ファイルを開きます。</li>
+            <li>GuRain を「アプリケーション」フォルダへドラッグします。</li>
+            <li>「アプリケーション」フォルダの GuRain を開きます。</li>
+          </ol>
+        </ManualSubSection>
+
+        <ManualSubSection title="最初の音を出す">
+          <ol>
+            <li>左上の大きな名前を押して、プリセットの一覧から一つ選びます。</li>
+            <li>画面の下の「Generative」を押すと、雲から雨が降り、音が鳴り始めます。iPhone では、先に画面の下の「Global」を押してください。</li>
+            <li>空の雲を左右に動かして、音の変わり方を聞いてみてください。</li>
           </ol>
         </ManualSubSection>
       </ManualSection>
 
-      <!-- Section 2: Interface -->
-      <ManualSection title="インターフェース" id="interface" sectionNumber={2}>
-        <ManualSubSection title="メイン画面">
-          <p>
-            GuRainのメイン画面は、グローバルパラメータエリアとリージョンエリアで構成されています。
-            グローバルパラメータでは全体の設定を管理し、リージョンエリアでは各リージョンごとの詳細設定を行います。
-          </p>
-        </ManualSubSection>
+      <ManualSection title="画面" id="interface" sectionNumber={2}>
+        <figure class="screen">
+          <img
+            src="/images/gurain/shore.webp"
+            alt="岸から見た GuRain の画面。空に雲、左上にプリセットと音源の名前、右上に眺めの切り替え、手前の水に操作部"
+            width="2000"
+            height="1250"
+            loading="lazy"
+          />
+          <figcaption>岸からの眺め（Mac）</figcaption>
+        </figure>
 
-        <ManualSubSection title="グローバルパラメータエリア">
-          <p>
-            画面上部にはグローバルパラメータが配置されています。これらのパラメータはすべてのリージョンに影響します。
-          </p>
-          <p>主なグローバルパラメータには以下があります：</p>
+        <ManualSubSection title="画面の並び">
           <ul>
-            <li>マスターゲイン（出力音量）</li>
-            <li>グローバルピッチオフセット</li>
-            <li>再生モード切り替え</li>
-            <li>ADSRエンベロープ</li>
+            <li><strong>左上：</strong>プリセットの名前。その下は、鳴らしている音源の名前です。どちらも、押すと選び直せます。</li>
+            <li><strong>右上：</strong>眺めの切り替え。iPhone 以外では、その左に、いま鳴っているグレインの数が出ます。</li>
+            <li><strong>空：</strong>雲と太陽。</li>
+            <li><strong>水面：</strong>触れると、その場所の音が鳴ります。</li>
+            <li><strong>手前の水：</strong>操作部。画面が狭いときは「Cloud」と「Global」の二つに分かれます。</li>
           </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="リージョンエリア">
+        <ManualSubSection title="眺めと光">
           <p>
-            画面下部には最大8つのリージョンが表示されます。各リージョンは独立したパラメータ設定を持つことができ、
-            複雑なサウンドデザインを可能にします。
+            右上のボタンで、Window（窓）、Shore（岸）、Above（真上）の三つを切り替えます。空や水面を二本の指で広げたり狭めたりしても、隣の眺めへ移ります。変わるのは見え方だけで、音は変わりません。
+          </p>
+          <p>
+            太陽を左右に動かすと、昼から夜へ光が変わります。これも音には影響しません。
+          </p>
+        </ManualSubSection>
+
+        <ManualSubSection title="つまみの回し方">
+          <ul>
+            <li>上下に動かすと、値が変わります。</li>
+            <li>二回続けて押すと、初めの値に戻ります。Shape だけは、押すたびに次の形へ進みます。</li>
+            <li>キーボードがあれば、Shift を押しながら動かすと細かく変えられます。選んだつまみは矢印キーでも動きます。</li>
+          </ul>
+        </ManualSubSection>
+
+        <ManualSubSection title="操作部を隠す">
+          <p>
+            12 秒ほど触らないでいると、操作部は水の下へ沈み、湖だけになります。画面に触れるか、マウスを動かすと戻ります。VoiceOver や「視差効果を減らす」を使っているときは、沈まずに残ります。
+          </p>
+          <p>
+            「Hide」を押すと、触れても戻りません。戻すときは、画面の下の「Show controls」を押してください。しばらくすると文字は消えて、短い線だけになります。その線を押しても戻ります。
           </p>
         </ManualSubSection>
       </ManualSection>
 
-      <!-- Section 3: Global Parameters -->
-      <ManualSection
-        title="グローバルパラメータ"
-        id="global-parameters"
-        sectionNumber={3}
-      >
-        <ManualSubSection>
+      <ManualSection title="雲" id="clouds" sectionNumber={3}>
+        <ManualSubSection title="雲を動かす">
+          <p>雲は一つずつ、音源の好きな場所を鳴らします。空の雲を直接つかんで動かせます。</p>
+        </ManualSubSection>
+
+        <ParameterTable parameters={cloudGestures} headings={["動かし方", "変わるもの", "説明"]} />
+
+        <ManualSubSection title="雲を増やす、減らす">
           <p>
-            グローバルパラメータは、すべてのリージョンに適用される全体的な設定です。
-            これらのパラメータはメイン画面の上部で調整できます。
+            雲は 8 つまで置けます。操作部の「+」を押すか、空の何もないところを二回続けて押すと、一つ増えます。色の付いた丸が雲を表し、押すとその雲のつまみに切り替わります。「Remove」は、選んでいる雲を消します。
           </p>
         </ManualSubSection>
 
-        <ParameterTable parameters={globalParameters} />
+        <ManualSubSection title="雲のつまみ">
+          <p>
+            つまみは、選んでいる雲だけに効きます。一つの雲で同時に鳴るグレインは、最大 128 です。Density が大きいときは、128 を超えないように長さが自動で短くなります。
+          </p>
+        </ManualSubSection>
+
+        <ParameterTable parameters={cloudParameters} headings={["つまみ", "範囲", "説明"]} />
       </ManualSection>
 
-      <!-- Section 4: Grain Engine -->
-      <ManualSection
-        title="グレインエンジン"
-        id="grain-engine"
-        sectionNumber={4}
-      >
-        <ManualSubSection title="グラニュラ合成の仕組み">
+      <ManualSection title="鳴らし方" id="playing" sectionNumber={4}>
+        <ManualSubSection title="Generative">
           <p>
-            グラニュラ合成は、音源を小さな「グレイン」というセグメント（通常数ミリ秒から数百ミリ秒）に分割し、
-            それらを重ね合わせて音を生成する技法です。GuRainは最大128個のグレインを同時再生可能です。
-          </p>
-          <p>
-            グレインはHanning窓関数で包まれ、境界でのアーティファクトを低減しています。
-            また、複数のグレインが同時再生される場合、音圧を防ぐために√N正規化が自動的に適用されます。
+            弾かなくても、すべての雲が鳴り続けます。鍵盤の音には反応しません。
           </p>
         </ManualSubSection>
 
-        <ManualSubSection title="リージョンパラメータ">
-          <p>各リージョンには以下のパラメータがあり、個別に設定できます：</p>
+        <ManualSubSection title="MIDI">
+          <p>
+            鍵盤を押している間、すべての雲が鳴ります。ノート 60（中央のド）で音源の元の高さになり、強く弾くほど大きく鳴ります。同時に弾けるのは 32 音までです。ピッチベンドとペダルには対応していません。
+          </p>
         </ManualSubSection>
 
-        <ParameterTable parameters={regionParameters} />
+        <ManualSubSection title="水面に触れる">
+          <p>
+            「Touch」が付いていると、水面に触れた場所の音が鳴ります。左右が音源の場所、奥と手前が音の高さです。いちばん奥が 1 オクターブ上、いちばん手前が 1 オクターブ下になります。長さと、音程・定位のばらつきは、選んでいる雲と同じです。Window では、窓ガラスに触れても鳴ります。
+          </p>
+          <p>
+            Generative と MIDI のどちらでも使えます。鳴らしたくないときは「Touch」を押して切ってください。
+          </p>
+        </ManualSubSection>
+
+        <ManualSubSection title="鍵盤と出力先を選ぶ">
+          <ul>
+            <li><strong>Mac：</strong>メニューバーの「MIDI Input」で鍵盤を、「MIDI Channel」でチャンネルを、「Output」で音の出力先を選びます。「Playback」（⌥⌘P）で、アプリ全体の音を止めたり、また鳴らしたりできます。</li>
+            <li><strong>iPhone・iPad：</strong>画面の端に、ボタンが三つ並びます。鍵盤の絵のボタンで、鍵盤とチャンネルを選びます。残りの二つは、アプリ全体の音を止めるボタンと、サポートへのリンクを開くボタンです。</li>
+          </ul>
+          <p>音楽アプリの中で使うときは、どれもその音楽アプリの側で選びます。</p>
+        </ManualSubSection>
       </ManualSection>
 
-      <!-- Section 5: Generative Mode -->
-      <ManualSection
-        title="Generativeモード"
-        id="generative-mode"
-        sectionNumber={5}
-      >
-        <ManualSubSection title="Generativeモードとは">
+      <ManualSection title="LFO" id="lfo" sectionNumber={5}>
+        <ManualSubSection title="雲を自動で揺らす">
           <p>
-            Generativeモードは、MIDI入力なしにグレインを自動的に生成し続ける再生モードです。
-            鍵盤を弾かなくても音が鳴り続けるため、アンビエントなサウンドテクスチャの生成や、
-            サウンドインスタレーション、メディアアートなどの用途に最適です。
+            LFO は、雲のつまみを周期的に動かします。雲ごとに一つあります。「LFO」の横を押して、動かすつまみを選んでください。Gain、Density、Dur、Pos、Pitch ±、Pos ±、Pan ± の 7 つから選べます。動いている間は、つまみの水面が揺れ、自分で決めた値の位置に印が残ります。
           </p>
         </ManualSubSection>
 
-        <ManualSubSection title="基本的な使い方">
+        <ParameterTable parameters={lfoParameters} headings={["つまみ", "範囲", "説明"]} />
+
+        <ManualSubSection title="テンポに合わせる">
+          <p>
+            「Free」を切ると、曲のテンポに合わせて揺れます。いちばん遅いと 64 拍（4 分の 4 拍子で 16 小節）、いちばん速いと 0.25 拍で一周します。アプリだけで使うときのテンポは、120 で固定です。
+          </p>
+        </ManualSubSection>
+      </ManualSection>
+
+      <ManualSection title="全体の音" id="global" sectionNumber={6}>
+        <ManualSubSection title="Envelope">
+          <p>MIDI で弾いたときの、音の立ち上がりから消え方までを決めます。Generative では効きません。</p>
+        </ManualSubSection>
+        <ParameterTable parameters={envelopeParameters} headings={["つまみ", "範囲", "説明"]} />
+
+        <ManualSubSection title="Master" />
+        <ParameterTable parameters={masterParameters} headings={["つまみ", "範囲", "説明"]} />
+
+        <ManualSubSection title="Reverb" />
+        <ParameterTable parameters={reverbParameters} headings={["つまみ", "範囲", "説明"]} />
+      </ManualSection>
+
+      <ManualSection title="音源とプリセット" id="presets" sectionNumber={7}>
+        <ManualSubSection title="音源を読み込む">
+          <p>
+            左上の、小さいほうの名前を押して、音声ファイルを選びます。WAV、AIFF、MP3、M4A を読み込めます。ファイルを画面へドラッグしても開けます。ステレオの音は、モノラルにまとめて鳴らします。
+          </p>
+        </ManualSubSection>
+
+        <ManualSubSection title="プリセットを選ぶ">
+          <p>
+            左上の大きな名前を押すと、一覧が開きます。「Factory」は初めから入っている 40 種類、「Yours」は自分で保存したものです。押すとすぐに切り替わり、音を聞きながら選べます。キーボードがあれば、上下の矢印キーでも選べます。名前と音源の名前で探せます。
+          </p>
+          <p>
+            プリセットを選んでも、Master の Gain と、Generative・MIDI の切り替えは変わりません。
+          </p>
+        </ManualSubSection>
+
+        <ManualSubSection title="保存する">
+          <p>
+            一覧の「Save」で、いまの雲、つまみ、音源を一つにまとめて保存します。名前は 40 文字までで、メモも付けられます。
+          </p>
+        </ManualSubSection>
+
+        <ManualSubSection title="書き出しと読み込み">
+          <p>
+            「Yours」で選んだプリセットの「Export」を押すと、.gurain ファイルになります。音源も入っているので、別の端末でも同じ音になります。受け取った側は「Import」で開くか、ファイルを画面へドラッグしてください。読み込めるのは 50 MB までです。1.x で作った .gurain ファイルも開けます。
+          </p>
+          <p>
+            人に渡すときは、中に入っている音源を渡してよいか確かめてください。
+          </p>
+        </ManualSubSection>
+      </ManualSection>
+
+      <ManualSection title="音楽アプリの中で使う" id="host" sectionNumber={8}>
+        <ManualSubSection title="読み込む">
           <ol>
-            <li>オーディオファイルをロードします</li>
-            <li>
-              グローバルパラメータのplaybackModeをGenerative（1）に設定します
-            </li>
-            <li>
-              grainDensityを調整してグレインの生成頻度を設定します（低い値で疎な配置、高い値で密な配置）
-            </li>
-            <li>
-              grainDurationで各グレインの長さを調整します（長くするとパッド的な音、短くと粒立ちの良い音になります）
-            </li>
-            <li>
-              positionSpreadやpitchSpreadを調整して音の広がりをコントロールします
-            </li>
+            <li>GuRain を一度開きます。これで、音楽アプリから見えるようになります。</li>
+            <li>音楽アプリで、音源（インストゥルメント）を置くトラックを作ります。</li>
+            <li>AUv3 の一覧から「GuRain」を選びます。</li>
           </ol>
         </ManualSubSection>
 
-        <ManualSubSection title="LFOとの組み合わせ">
+        <ManualSubSection title="鳴らす">
           <p>
-            GenerativeモードはLFOとの組み合わせが特に強力です。
-            LFOでgrainDensity、grainPosition、grainDurationなどを変調することで、
-            静的なループから脱却し、時間とともに変化し続ける有機的なサウンドを生成できます。
+            初めは「MIDI」になっていて、音楽アプリから届いた音で鳴ります。弾かずに鳴らすときは「Generative」を押してください。
           </p>
-          <p>おすすめの組み合わせ：</p>
-          <ul>
-            <li>
-              LFO Target: position / 周波数を低めに設定 → 音源の再生位置がゆっくり移動し、サウンドが徐々に変化
-            </li>
-            <li>
-              LFO Target: density / SineRandom波形 → 密度が不規則に変動し、自然な呼吸感のあるサウンド
-            </li>
-            <li>
-              LFO Target: pitch / BPM同期 + 短い周期 → リズミックなピッチ変動
-            </li>
-          </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="複数リージョンの活用">
+        <ManualSubSection title="保存と自動操作">
           <p>
-            Generativeモードでは複数のリージョンを同時にアクティブにすることで、
-            異なる音源位置やパラメータ設定のグレインが重なり合い、複雑で豊かなサウンドレイヤーを生成できます。
-            各リージョンで異なるgrainPositionを設定すれば、一つの音源から多様なテクスチャを同時に引き出せます。
+            雲の配置、つまみ、音源は、曲と一緒に保存されます。長い音源を使うと、その分だけ曲のファイルが大きくなります。
+          </p>
+          <p>
+            音楽アプリのオートメーションで動かせるのは、Envelope、Master、Reverb と、Generative・MIDI の切り替えです。雲と LFO のつまみは動かせません。
           </p>
         </ManualSubSection>
       </ManualSection>
 
-      <!-- Section 6: LFO -->
-      <ManualSection title="LFO機能" id="lfo" sectionNumber={6}>
-        <ManualSubSection title="LFOとは">
-          <p>
-            LFO（低周波オシレータ）は、パラメータを周期的に変調するために使用されます。
-            GuRainのLFOは高度な機能を持ち、6種類の波形間で連続的にモーフィング可能です。
-          </p>
-        </ManualSubSection>
-
-        <ManualSubSection title="連続モーフィング波形">
-          <p>
-            LFOタイプは0.0から5.0の範囲で連続的に変化し、以下の波形をモーフィングします：
-          </p>
+      <ManualSection title="音作りの例" id="examples" sectionNumber={9}>
+        <ManualSubSection title="ゆっくり変わる持続音">
           <ul>
-            <li>0.0: Sine（正弦波）</li>
-            <li>1.0: Sawtooth（のこ歯状波）</li>
-            <li>2.0: Square（矩形波）</li>
-            <li>3.0: SquareRandom（矩形波 + ランダム）</li>
-            <li>4.0: SawtoothRandom（のこ歯状波 + ランダム）</li>
-            <li>5.0: SineRandom（正弦波 + ランダム）</li>
+            <li>「Generative」を選びます。</li>
+            <li>Dur を 0.5〜1.5 秒、Density を毎秒 10〜30 個にします。</li>
+            <li>LFO で Pos を選び、Speed を 0.01 Hz 前後、Depth を 20% ほどにします。</li>
+            <li>Reverb の Mix を 30% ほどに上げます。</li>
           </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="BPM同期モード">
-          <p>
-            BPM同期モードを有効にすると、DAWのテンポに同期してLFOが動作します。
-            16thノートから16小節までの広範囲な同期をサポートしています。
-          </p>
-        </ManualSubSection>
-
-        <ParameterTable parameters={lfoParameters} />
-      </ManualSection>
-
-      <!-- Section 6: Examples -->
-      <ManualSection title="使用例" id="examples" sectionNumber={7}>
-        <ManualSubSection title="基本的な使用方法">
-          <ol>
-            <li>オーディオファイルをロードします</li>
-            <li>グローバルパラメータを調整します（ゲイン、ピッチなど）</li>
-            <li>
-              MIDIキーボードで演奏するか、Generativeモードで自動生成を開始します
-            </li>
-            <li>リージョンパラメータを調整してサウンドをカスタマイズします</li>
-          </ol>
-        </ManualSubSection>
-
-        <ManualSubSection title="アンビエントなパッドサウンドを作成する">
+        <ManualSubSection title="まばらな雨粒">
           <ul>
-            <li>Generativeモードに設定します</li>
-            <li>grainDensityを低めに設定します（0.2〜0.4）</li>
-            <li>grainDurationを長めに設定します（0.5〜1.5秒）</li>
-            <li>pitchSpreadを中程度に設定します（0.5〜1.0オクターブ）</li>
-            <li>ADSRエンベロープを設定して、緩やかな変化を付けます</li>
+            <li>「Generative」を選びます。</li>
+            <li>Dur を 30〜80 ミリ秒、Density を毎秒 2〜6 個にします。</li>
+            <li>Pitch ± と Pan ± を広げます。</li>
+            <li>LFO で Density を選び、Shape を Sine~ にすると、降り方が不規則になります。</li>
           </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="リズミックなテクスチャを作成する">
+        <ManualSubSection title="一つの音源を重ねる">
           <ul>
-            <li>MIDIモードに設定します</li>
-            <li>grainDensityを高めに設定します（0.6〜0.9）</li>
-            <li>grainDurationを短めに設定します（0.05〜0.2秒）</li>
-            <li>positionSpreadを中程度に設定します（0.3〜0.6）</li>
-            <li>LFOでグレイン密度を変調して動的な変化を付けます</li>
+            <li>雲を三つに増やし、音源の別々の場所へ動かします。</li>
+            <li>一つは Dur を長く、一つは短くします。</li>
+            <li>一つの雲を横に払うと、その音だけがゆっくり移り変わります。</li>
           </ul>
         </ManualSubSection>
       </ManualSection>
 
-      <!-- Section 7: Presets -->
-      <ManualSection title="プリセット機能" id="presets" sectionNumber={8}>
-        <ManualSubSection title="プリセットの保存とロード">
-          <p>
-            presetsボタンからプリセットの保存とロードができます。
-            保存されるのはマスターゲイン以外の全ての設定です。
-            音声データも保存されるため、ロードするだけですぐにサウンドを再現できます。
-          </p>
-        </ManualSubSection>
-
-        <ManualSubSection title="エクスポート/インポート機能">
-          <p>
-            作成したプリセットは.gurain拡張子のファイル形式でエクスポートできます。
-            インポート機能を使用することで、他のデバイスとプリセットを共有したり、バックアップとして保存したりすることができます。
-          </p>
-        </ManualSubSection>
-      </ManualSection>
-
-      <!-- Section 8: Troubleshooting -->
-      <ManualSection
-        title="トラブルシューティング"
-        id="troubleshooting"
-        sectionNumber={9}
-      >
-        <ManualSubSection title="音が出ない場合">
+      <ManualSection title="困ったときは" id="troubleshooting" sectionNumber={10}>
+        <ManualSubSection title="音が出ない">
           <ul>
-            <li>
-              DAWのオーディオ出力がミュートになっていないか確認してください
-            </li>
-            <li>マスターゲイン（gain）が0になっていないか確認してください</li>
-            <li>
-              オーディオファイルが正常にロードされているか確認してください
-            </li>
-            <li>
-              MIDIモードの場合、MIDIキーボードまたはDAWからMIDIが送られているか確認してください
-            </li>
+            <li>「MIDI」になっているときは、弾くまで鳴りません。「Generative」にすると、鍵盤がなくても鳴ります。</li>
+            <li>雲の Gain と、Master の Gain を上げてください。</li>
+            <li>アプリの音を止めていないか確かめてください。Mac は「Playback」メニュー、iPhone と iPad は画面の端のボタンです。</li>
+            <li>鍵盤で鳴らないときは、「MIDI Input」と「MIDI Channel」の選び方を確かめてください。</li>
           </ul>
         </ManualSubSection>
 
-        <ManualSubSection title="グレインが生成されない場合">
-          <ul>
-            <li>
-              Generativeモードの場合、grainDensityが0になっていないか確認してください
-            </li>
-            <li>MIDIモードの場合、ノートが送られているか確認してください</li>
-            <li>
-              grainDurationが極端に短くないか確認してください（最低0.01秒）
-            </li>
-          </ul>
+        <ManualSubSection title="音が割れる">
+          <p>Master の Gain を下げてください。雲が多いときは、雲ごとの Gain も下げます。</p>
         </ManualSubSection>
 
-        <ManualSubSection title="サウンドがクリップする場合">
-          <ul>
-            <li>マスターゲインを下げてください</li>
-            <li>
-              複数のリージョンを使用している場合、各リージョンのゲインを下げてください
-            </li>
-            <li>DAWの出力メーターを確認してください</li>
-          </ul>
+        <ManualSubSection title="音が途切れる">
+          <p>雲の数を減らすか、Density を下げるか、Dur を短くしてください。音楽アプリの中では、バッファサイズを大きくすると途切れにくくなります。</p>
         </ManualSubSection>
 
-        <ManualSubSection title="CPU負荷が高い場合">
-          <ul>
-            <li>grainDensityを下げてください</li>
-            <li>リージョンの数を減らしてください</li>
-            <li>grainDurationを短くしてください</li>
-            <li>オーディオバッファサイズを大きくしてください</li>
-          </ul>
+        <ManualSubSection title="音声ファイルが読み込めない">
+          <p>「Can’t read that file」と出たときは、WAV、AIFF、MP3、M4A のどれかに変換してから、もう一度開いてください。</p>
         </ManualSubSection>
 
-        <ManualSubSection title="LFOが期待通りに動作しない場合">
-          <ul>
-            <li>lfoTargetが適切に設定されているか確認してください</li>
-            <li>lfoDepthが0になっていないか確認してください</li>
-            <li>
-              BPM同期モードを使用している場合、DAWのテンポが正しく設定されているか確認してください
-            </li>
-          </ul>
-        </ManualSubSection>
-
-        <ManualSubSection title="オーディオデバイス切替時の注意">
-          <p>
-            現在のバージョンでは、システム設定でオーディオ出力先を切り替えると再生が停止することがあります。
-            この場合、プリセットの再読み込みを行うことで復旧できます。
-            アプリ内からのオーディオデバイス切替機能は、今後のアップデートで対応予定です。
-          </p>
+        <ManualSubSection title="ほかの質問">
+          <p><a href="/gurain/support/">サポート</a>に、よくある質問とお問い合わせの窓口があります。</p>
         </ManualSubSection>
       </ManualSection>
     </article>
@@ -651,7 +620,7 @@ const lfoParameters = [
     grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
     padding: var(--spacing-md);
-    max-height: 500px;
+    max-height: 1000px;
     overflow: hidden;
     opacity: 1;
     transition: all 0.3s ease;
@@ -690,6 +659,23 @@ const lfoParameters = [
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
+  }
+
+  .screen {
+    margin: 0 0 var(--spacing-lg);
+  }
+
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .screen figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
   }
 
   /* Back to top button */
