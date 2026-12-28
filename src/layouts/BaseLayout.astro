@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { gurain } from '../data/gurain';
 
 interface Props {
   title: string;
@@ -38,7 +39,7 @@ const {
   ogDescription = "湖の上の雲から、音を粒にして降らせるグラニュラーシンセサイザー。Mac、iPhone、iPad で、単体でも AUv3 としても鳴らせます。",
   metaDescription = ogDescription,
   ogImage = "/images/gurain/og.jpg",
-  purchaseUrl = "https://buy.polar.sh/polar_cl_mnTvugsC3aKUzHZNFDkQBV1FQXT8UUumGD2uc43E6lx",
+  purchaseUrl = gurain.isReleased ? "/gurain/#get" : "",
 } = Astro.props;
 
 // Absolute URLs for SEO (canonical, OG, JSON-LD)
@@ -140,7 +141,6 @@ const ogImageURL = new URL(ogImage, siteOrigin).href;
             {purchaseUrl && (
               <a
                 href={purchaseUrl}
-                target="_blank"
                 class="btn btn-ghost btn-sm"
               >
                 購入する
@@ -188,7 +188,6 @@ const ogImageURL = new URL(ogImage, siteOrigin).href;
               {purchaseUrl && (
                 <a
                   href={purchaseUrl}
-                  target="_blank"
                   class="btn btn-primary btn-sm"
                 >
                   購入する

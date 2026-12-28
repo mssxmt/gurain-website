@@ -5,12 +5,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
 import FeatureCards from "../../components/FeatureCards.astro";
+import { gurain } from "../../data/gurain";
 
 const metaDescription =
   "湖の上の雲から、音を粒にして降らせるグラニュラーシンセサイザー。Mac、iPhone、iPad で、単体でも AUv3 としても鳴らせます。";
-
-// Empty until the iPhone and iPad version is on the App Store → shows a notice instead of a dead link.
-const APP_STORE_URL = "";
 ---
 
 <BaseLayout title="GuRain - グラニュラシンセサイザー" ogDescription={metaDescription}>
@@ -95,29 +93,29 @@ const APP_STORE_URL = "";
   </section>
 
   <!-- CTA Section -->
-  <section class="cta-section section-spacing">
+  <section class="cta-section section-spacing" id="get">
     <div class="container">
       <div class="cta-content">
-        <h2 class="cta-title">始めましょう</h2>
+        <h2 class="cta-title">{gurain.isReleased ? "始めましょう" : `${gurain.releaseDay}に公開します`}</h2>
         <p class="cta-subtitle">
-          使い方はマニュアルにまとめています。
+          {gurain.isReleased
+            ? "使い方はマニュアルにまとめています。"
+            : "iPhone・iPad 版は App Store で、Mac 版はこのサイトで公開します。使い方は、いまからマニュアルで見られます。"}
         </p>
         <div class="cta-buttons">
           <a href="/gurain/manual" class="btn btn-primary btn-lg">
             マニュアルを見る
           </a>
-          <a href="https://buy.polar.sh/polar_cl_mnTvugsC3aKUzHZNFDkQBV1FQXT8UUumGD2uc43E6lx" target="_blank" class="btn btn-secondary btn-lg">
-            Mac 版を購入する
-          </a>
-          {APP_STORE_URL && (
-            <a href={APP_STORE_URL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+          {gurain.isReleased && (<>
+            <a href={gurain.appStoreURL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
               App Store で見る
             </a>
-          )}
+            <a href={gurain.macStoreURL} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+              Mac 版を購入する
+            </a>
+          </>)}
         </div>
-        {!APP_STORE_URL && (
-          <p class="cta-note" role="status">iPhone・iPad 版は App Store で公開準備中です</p>
-        )}
+        <p class="cta-note">Mac 版の 1.x をお持ちの方は、2.0 へ無料で更新できます</p>
       </div>
     </div>
   </section>
@@ -287,6 +285,8 @@ const APP_STORE_URL = "";
     font-weight: 300;
     color: var(--color-text-primary);
     letter-spacing: 0.05em;
+    /* The font's default old-style 1 reads as a Roman I in a date. */
+    font-variant-numeric: lining-nums;
     margin-bottom: var(--spacing-md);
   }
 
