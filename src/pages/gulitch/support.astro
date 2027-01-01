@@ -9,7 +9,7 @@ const INQUIRY_FORM_URL = '';
 const japanese = [
   {
     q: '音が出ません',
-    a: '右下の三角を押すと鳴り始めます。音楽アプリの中では、音楽アプリの再生に合わせて鳴ります。それでも聞こえないときは、パーツの Mute と Solo を確かめてください。',
+    a: '三角のボタンを押すと鳴り始めます。縦の画面では右下、横の画面では左下にあります。音楽アプリの中では、音楽アプリの再生に合わせて鳴ります。それでも聞こえないときは、パーツの Mute と Solo、全体とパーツの Level を確かめてください。',
   },
   {
     q: '手で割るには',
@@ -22,6 +22,10 @@ const japanese = [
   {
     q: '自分の音を使うには',
     a: '「＋ Sample」を押し、「Choose audio files」で選びます。音は 8 つに切り分けられて、ビートに入ります。読み込めるのは WAV、AIFF、MP3、M4A、FLAC、Ogg Vorbis です。20 秒より長いファイルは、先頭の 20 秒を使います。',
+  },
+  {
+    q: '読み込んだ音だけが大きすぎます',
+    a: 'そのパーツを選んで Sound を開き、Level を下げてください。ほかの音の大きさは変わりません。',
   },
   {
     q: '気に入った音を残すには',
@@ -37,7 +41,7 @@ const japanese = [
   },
   {
     q: 'ほかのアプリに移っても鳴り続けます',
-    a: '鳴らしたまま移ると、そのまま鳴り続けます。止めるときは、Gulitch に戻って右下のボタンを押してください。',
+    a: '鳴らしたまま移ると、そのまま鳴り続けます。止めるときは、Gulitch に戻って、鳴らしたときと同じボタンを押してください。',
   },
   {
     q: '録音するには',
@@ -52,7 +56,7 @@ const japanese = [
 const english = [
   {
     q: 'There is no sound',
-    a: 'Press the triangle at the bottom right. Inside a music app, Gulitch plays along with the transport of that app. If you still hear nothing, check Mute and Solo of each part.',
+    a: 'Press the triangle: bottom right when the screen is upright, bottom left when it is sideways. Inside a music app, Gulitch plays along with the transport of that app. If you still hear nothing, check Mute and Solo of each part, and the Level of the whole and of the parts.',
   },
   {
     q: 'How do I break the beat by hand?',
@@ -65,6 +69,10 @@ const english = [
   {
     q: 'How do I use my own sounds?',
     a: 'Press "+ Sample", then "Choose audio files". Each file is cut into 8 slices and joins the beat. Gulitch reads WAV, AIFF, MP3, M4A, FLAC and Ogg Vorbis, and uses the first 20 seconds of a longer file.',
+  },
+  {
+    q: 'A sound I loaded is too loud',
+    a: 'Choose its part, open Sound and turn Level down. The others stay as loud as they were.',
   },
   {
     q: 'How do I keep a sound I like?',
@@ -80,7 +88,7 @@ const english = [
   },
   {
     q: 'It goes on playing when I switch to another app',
-    a: 'A beat that is playing goes on in the background. To stop it, return to Gulitch and press the button at the bottom right.',
+    a: 'A beat that is playing goes on in the background. To stop it, return to Gulitch and press the button that started it.',
   },
   {
     q: 'How do I record it?',
