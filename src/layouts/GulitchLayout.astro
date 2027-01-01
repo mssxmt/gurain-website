@@ -4,9 +4,11 @@
 interface Props {
   title: string
   description: string
+  front?: boolean  // the product page: its pictures reach the edges, and it carries the mark itself
 }
 
-const { title, description } = Astro.props;
+const { title, description, front = false } = Astro.props;
+const fullTitle = front ? title : `${title} - Gulitch`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssxmt.com').href;
 ---
 
@@ -15,10 +17,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} - Gulitch</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <meta property="og:title" content={`${title} - Gulitch`} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -28,16 +30,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
     <meta name="theme-color" content="#050506" />
   </head>
 
-  <body>
-    <header>
+  <body class:list={{ front }}>
+    {!front && <header>
       <svg viewBox="0 0 140 22" role="img" aria-label="Gulitch">
         <path d="M14 4H1V18H14V11H8M20 8V18H31V8M38 2V18H45M51 8V18M51 2V4M57 8H66M61.500 3V18H66M83 8H72V18H83M90 2V18M90 8H101V18M104 8H105V18M107.500 8H108.500V18M111.500 8H113V18M117 8H119V18M124 8H127V18M134 8H138V18" />
       </svg>
-    </header>
+    </header>}
     <main>
       <slot />
     </main>
     <footer>
+      {!front && <a href="/gulitch/">Gulitch</a>}
       <a href="/gulitch/support/">サポート / Support</a>
       <a href="/gulitch/privacy/">プライバシーポリシー / Privacy Policy</a>
       <a href="/">MSSXMTxLAB</a>
@@ -77,6 +80,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
   details p { padding: 0 0 1.25rem; }
 
   .english { border-top: 1px solid var(--line); margin-top: 6rem; padding-top: 4rem; }
+
+  .front { padding: 0; }
+  .front main { max-width: none; margin: 0; }
+  .front footer { padding: 3rem clamp(1.5rem, 5vw, 3.5rem); }
 
   footer { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: 0.875rem; }
   footer a { color: var(--dim); text-decoration: none; }
