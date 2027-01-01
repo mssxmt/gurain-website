@@ -42,7 +42,7 @@
   #tag{position:absolute;left:0;top:0;pointer-events:none;font-weight:600;white-space:nowrap;text-shadow:0 0 calc(12px*var(--u)) rgba(8,18,26,.75),0 0 calc(5px*var(--u)) rgba(8,18,26,.6);opacity:0;transition:opacity .2s}
   #tag b{font-weight:600}#tag i{font-style:normal;opacity:.8}#tag::after{content:"";display:block;width:1px;height:calc(15px*var(--u));margin:calc(2px*var(--u)) auto 0;background:linear-gradient(rgba(238,236,230,.75),rgba(238,236,230,0))}
   /* Up here and not at the foot, where the controls are. */
-  #about{flex:none;height:calc(44px*var(--u));display:flex;align-items:center;pointer-events:auto;white-space:nowrap;color:rgba(244,242,237,.82);text-shadow:var(--shade);transition:opacity .6s}#about:hover{color:#fff}.turn+#about{opacity:0}
+  #about{flex:none;height:calc(44px*var(--u));display:flex;align-items:center;pointer-events:auto;white-space:nowrap;color:rgba(244,242,237,.82);text-shadow:var(--shade);text-decoration:underline rgba(244,242,237,.5) 1px;text-underline-offset:.42em;transition:opacity .6s}#about:hover{color:#fff;text-decoration-color:#fff}.turn+#about{opacity:0}
   [data-narrow] #about{position:absolute;top:100%;right:8px;height:44px}[data-phone] #about{right:12px}
   /* The controls. They have no ground of their own: the water behind them is darker. */
   #shelf{--ink:#e8e6df;position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;gap:16px calc(26px*var(--u));padding:8px max(var(--margin),env(safe-area-inset-right)) calc(var(--foot) + env(safe-area-inset-bottom)) max(var(--margin),env(safe-area-inset-left));pointer-events:none;color:var(--ink);transition:transform .9s cubic-bezier(.3,.05,.15,1),opacity .5s,visibility 0s}
