@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gulitch</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{--ink:#dfe3e5;--dim:rgba(223,227,229,.58);--line:rgba(223,227,229,.26);--hot:#fff;--bg:#050506;--low:rgba(5,5,6,.93);--faint:rgba(223,227,229,.38);--turned:#0b0c0e;--safe:env(safe-area-inset-bottom,0px)}
+  :root[data-theme=white] :is(.mark,.top,.walls,.parts,.change,.about){--dim:rgba(223,227,229,.86);--faint:rgba(223,227,229,.66)}
+  :root[data-theme=white] :is(.mark,.top),:root[data-theme=white]:not([data-size=tall]) :is(.walls,.parts,.change,.about){mix-blend-mode:difference}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 12.5px/1.4 "Avenir Next",-apple-system,"Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;touch-action:none}
+  :root:not([data-ready]) #room{visibility:hidden}
+  /* As high as it is while the bar of the browser is there: the bar comes and goes, and the wall and the words stay where they are. */
+  #room{position:fixed;left:0;top:0;width:100%;height:100%;height:100svh;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-touch-callout:none}
+  #ink{pointer-events:none;z-index:2;mix-blend-mode:difference}
+  button,a{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+  button:focus-visible,a:focus-visible{outline:1px solid var(--hot);outline-offset:4px}
+  .mark{position:absolute;left:40px;top:38px;z-index:3;pointer-events:none}.mark svg{height:17px;display:block;overflow:visible}.mark path{fill:none;stroke:currentColor;stroke-width:1.05}
+  .top{position:absolute;right:40px;top:30px;z-index:3}
+  .tog{color:var(--dim);padding:7px 0}.tog[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px var(--ink)}.tog:hover,.part:hover,.wall:hover,.about a:hover{color:var(--ink)}
+  .walls{position:absolute;left:250px;right:250px;top:30px;height:34px;z-index:4;overflow:hidden;touch-action:none;cursor:ew-resize;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+  .reel{display:flex;gap:30px;position:absolute;left:0;top:0;white-space:nowrap;transition:transform .55s cubic-bezier(.75,0,.15,1)}.walls.drag .reel{transition:none}
+  .wall{color:var(--dim);padding:7px 0;letter-spacing:.02em}.wall[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px var(--ink)}
+  .parts{position:absolute;left:40px;bottom:42px;display:flex;align-items:center;gap:30px;z-index:3;height:46px}#cells{display:contents}
+  .play{flex:none;width:34px;height:44px;display:flex;align-items:center}.play svg{width:24px;height:24px;overflow:visible}.play path{fill:none;stroke:currentColor;stroke-width:1.05}
+  .cell{position:relative;display:flex;flex-direction:column;align-items:flex-start}.cell.off .part{opacity:.42}
+  .part{position:relative;padding:12px 0;color:var(--dim);white-space:nowrap}.part span{display:block}.part i{position:absolute;left:0;right:0;top:8px;height:1px;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+  .part[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px var(--ink)}
+  .part.torn span{color:transparent;position:relative}.part.torn span::before,.part.torn span::after{content:attr(data-n);position:absolute;left:0;top:0;color:var(--hot)}
+  .part.torn span::before{clip-path:inset(-2px -20px 52% -20px);transform:translateX(var(--cut))}.part.torn span::after{clip-path:inset(48% -20px -2px -20px);transform:translateX(calc(var(--cut) * -1))}.cell.off .part.torn{opacity:1}
+  .ms{position:absolute;left:-5px;top:43px;display:flex}.ms button{width:20px;height:19px;text-align:center;font-size:10px;color:var(--faint)}.ms button:hover{color:var(--ink)}.ms button[aria-pressed=true]{color:var(--turned);background:var(--ink)}
+  .change{position:absolute;right:40px;bottom:42px;width:236px;height:46px;display:flex;align-items:center;gap:16px;z-index:3}
+  .mutate{flex:1;height:44px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;touch-action:none}
+  .mutate u{flex:1;height:1px;background:var(--line);position:relative}.mutate u::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:calc(var(--k,0)*100%);background:var(--hot)}
+  .about{position:absolute;right:40px;bottom:9px;margin:0;text-align:right;font-size:10px;line-height:1.5;color:var(--dim);z-index:3;pointer-events:none}.about a{pointer-events:auto}
+  [data-size=small] .mark{left:22px;top:20px}[data-size=small] .mark svg{height:13px}
+  [data-size=small] .top{right:22px;top:11px}[data-size=small] .walls{left:150px;right:150px;top:11px;font-size:11.5px}[data-size=small] .reel{gap:20px}
+  [data-size=small] .parts{left:22px;gap:20px;font-size:11.5px}[data-size=small] .play{width:22px}[data-size=small] .play svg{width:18px;height:18px}
+  [data-size=small] .change{right:22px;width:196px;gap:12px;font-size:11.5px}[data-size=small] .mutate{font-size:12.5px;gap:8px}[data-size=small] .about{right:22px;font-size:9.5px}
+  /* The light of a white wall ends about here, and grey under the words would swallow them. */
+  :root[data-theme=white]:not([data-size=tall]) #room::after{content:"";position:absolute;right:0;bottom:0;width:470px;height:74px;background:linear-gradient(90deg,transparent,rgba(5,5,6,.9) 30%);-webkit-mask:linear-gradient(transparent,#000 62%);mask:linear-gradient(transparent,#000 62%);z-index:1;pointer-events:none}
+  [data-size=tall] #room::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(262px + var(--safe));background:linear-gradient(transparent,var(--low) 24%);z-index:1;pointer-events:none}
+  [data-size=tall] .mark{left:20px;top:22px}[data-size=tall] .mark svg{height:12px}[data-size=tall] .top{right:20px;top:13px}
+  [data-size=tall] .walls{left:0;right:0;top:auto;bottom:calc(178px + var(--safe))}
+  [data-size=tall] .parts{left:20px;right:0;bottom:calc(128px + var(--safe));gap:30px}[data-size=tall] .ms{left:-7px;top:40px}[data-size=tall] .ms button{width:24px;height:28px;line-height:28px;font-size:11px}
+  [data-size=tall] .play{position:absolute;right:14px;bottom:-81px;width:30px}
+  [data-size=tall] .change{left:20px;right:64px;width:auto;bottom:calc(46px + var(--safe));gap:14px}
+  [data-size=tall] .about{left:20px;right:20px;bottom:calc(10px + var(--safe));text-align:left;font-size:min(10px,2.35vw)}
+  @media (max-width:350px){[data-size=tall] .parts{gap:25px}}
+  @media (max-width:660px){[data-size=small] .walls{left:120px;right:70px}[data-size=small] .parts{bottom:72px}[data-size=small] .change{bottom:76px}}
+  @media (max-width:560px){[data-size=small] .change{bottom:122px}}
+</style>
+</head>
+<body>
+<div id="room">
+<canvas id="gl"></canvas><canvas id="ink"></canvas>
+<div class="mark" aria-label="Gulitch"><svg viewBox="0 0 150 22"><path d="M14 4H1V18H14V11H8M20 8V18H31V8M38 2V18H45M51 8V18M51 2V4M57 8H66M61.500 3V18H66M83 8H72V18H83M90 2V18M90 8H101V18"/><path d="M104 8H105V18M107.500 8H108.500V18M111.500 8H113V18M117 8H119V18M124 8H127V18M134 8H138V18"/></svg></div>
+<div class="top"><button class="tog" id="white" aria-pressed="false">White</button></div>
+<div class="walls" id="walls"><div class="reel" id="reel"></div></div>
+<nav class="parts" id="parts"><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 30 30"><path d="M6 3.500L26 15L6 26.500Z"/></svg></button><div id="cells"></div></nav>
+<div class="change"><button class="mutate" id="mutate" aria-label="Mutate. The longer it is held, the more changes">Mutate<u></u></button><button class="tog" data-t="beat" aria-pressed="true">Beat</button><button class="tog" data-t="sound" aria-pressed="true">Sound</button><button class="tog" data-t="brk" aria-pressed="false">Break</button></div>
+<p class="about"><a href="https://lab.mssxmt.com/gulitch/">Gulitch — Mac, iPhone, iPad</a><br>12 walls, your own walls and samples, every value, MIDI, AU / VST3 / AUv3</p>
+</div>
+<script src="gulitch.js"></script>
+</body>
+</html>
