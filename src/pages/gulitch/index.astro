@@ -1,5 +1,5 @@
 ---
-// The product page of Gulitch. One wall, drawn live by wall.js, stands behind all of it: scrolling walks along the wall, a press breaks it.
+// The product page of GuLitch. One wall, drawn live by wall.js, stands behind all of it: scrolling walks along the wall, a press breaks it.
 // wall.js is built in the app's own repository from the same drawing as the app. It makes no sound and holds nothing of how the sound is made.
 import GulitchLayout from '../../layouts/GulitchLayout.astro';
 
@@ -20,7 +20,7 @@ const facts = [
 ];
 ---
 
-<GulitchLayout front title="Gulitch - グリッチビートマシン" description="グリッチの入ったビートを作り続け、鳴っている間に手で割れるビートマシン。Mac、iPhone、iPad、AUv3、VST。A glitch beat machine for Mac, iPhone and iPad.">
+<GulitchLayout front title="GuLitch - グリッチビートマシン" description="グリッチの入ったビートを作り続け、鳴っている間に手で割れるビートマシン。Mac、iPhone、iPad、AUv3、VST。A glitch beat machine for Mac, iPhone and iPad.">
   <div id="back" aria-hidden="true"><canvas id="wall"></canvas><canvas id="ink"></canvas></div>
   <button id="grip" type="button" role="slider" aria-label="Attack と Peak / Attack and Peak" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1"><span><b id="rise"></b><b id="depth"></b></span></button>
 
@@ -32,7 +32,7 @@ const facts = [
   <section data-stop="hero" class="hero">
     <div class="pin">
       <h1 data-cut>
-        <svg viewBox="0 0 140 20" role="img" aria-label="Gulitch">
+        <svg viewBox="0 0 140 20" role="img" aria-label="GuLitch">
           <path d="M14 4H1V18H14V11H8M20 8V18H31V8M38 2V18H45M51 8V18M51 2V4M57 8H66M61.500 3V18H66M83 8H72V18H83M90 2V18M90 8H101V18M104 8H105V18M107.500 8H108.500V18M111.500 8H113V18M117 8H119V18M124 8H127V18M134 8H138V18" />
         </svg>
       </h1>

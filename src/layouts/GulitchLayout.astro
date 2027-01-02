@@ -1,5 +1,5 @@
 ---
-// The pages of Gulitch: the black, the ink and the thin letters of the app.
+// The pages of GuLitch: the black, the ink and the thin letters of the app.
 // Without global.css, which carries GuRain's mist.
 interface Props {
   title: string
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { title, description, front = false } = Astro.props;
-const fullTitle = front ? title : `${title} - Gulitch`;
+const fullTitle = front ? title : `${title} - GuLitch`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssxmt.com').href;
 ---
 
@@ -24,7 +24,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content="Gulitch" />
+    <meta property="og:site_name" content="GuLitch" />
     <link rel="icon" type="image/png" href="/gulitch/favicon-32x32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/gulitch/apple-touch-icon.png" />
     <meta name="theme-color" content="#050506" />
@@ -32,7 +32,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
 
   <body class:list={{ front }}>
     {!front && <header>
-      <svg viewBox="0 0 140 22" role="img" aria-label="Gulitch">
+      <svg viewBox="0 0 140 22" role="img" aria-label="GuLitch">
         <path d="M14 4H1V18H14V11H8M20 8V18H31V8M38 2V18H45M51 8V18M51 2V4M57 8H66M61.500 3V18H66M83 8H72V18H83M90 2V18M90 8H101V18M104 8H105V18M107.500 8H108.500V18M111.500 8H113V18M117 8H119V18M124 8H127V18M134 8H138V18" />
       </svg>
     </header>}
@@ -40,7 +40,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://lab.mssx
       <slot />
     </main>
     <footer>
-      {!front && <a href="/gulitch/">Gulitch</a>}
+      {!front && <a href="/gulitch/">GuLitch</a>}
       <a href="/gulitch/support/">サポート / Support</a>
       <a href="/gulitch/privacy/">プライバシーポリシー / Privacy Policy</a>
       <a href="/">MSSXMTxLAB</a>

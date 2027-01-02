@@ -460,7 +460,7 @@ const GulitchWasm = 'AGFzbQEAAAABugEcYAF/AGABfwF/YAN/f38AYAABf2ACf38AYAF8AXxgAAB
   const G = Gulitch, ALL = G.ALL, $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), root = document.documentElement, { X0, SC, RISE, APART, OWN, origin: spot } = Wall;
   const NAMES = ['Kick', 'Metal', 'Voice', 'Dust', 'Wire'], WALLS = ['vOSK', 'dOBBL', 'kRAXZ'];
   const canvas = $('gl'), room = $('room'), ink = $('ink'), cx = ink.getContext('2d'), gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  const sorry = () => { root.dataset.ready = 'no'; document.body.textContent = 'This browser cannot show Gulitch. Please open it in a recent Chrome or Safari.'; };
+  const sorry = () => { root.dataset.ready = 'no'; document.body.textContent = 'This browser cannot show GuLitch. Please open it in a recent Chrome or Safari.'; };
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) { sorry(); return; }
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), frozen = q.has('at') ? +q.get('at') : null;
   const unpacked = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
@@ -503,7 +503,7 @@ const GulitchWasm = 'AGFzbQEAAAABugEcYAF/AGABfwF/YAN/f38AYAABf2ACf38AYAF8AXxgAAB
     let busy = false, todo = [], coming = null, pass = 0;
     function change(...one) { if (coming) return; stir(); todo.push(one); if (!busy) ask(); }
     function ask() { busy = true; worker.postMessage({ todo, round: ++round }); todo = []; }
-    let broken = false; worker.onerror = () => { broken = true; if (ac) ac.close(); document.body.textContent = 'Gulitch has stopped. Please load the page again.'; };
+    let broken = false; worker.onerror = () => { broken = true; if (ac) ac.close(); document.body.textContent = 'GuLitch has stopped. Please load the page again.'; };
     worker.onmessage = ({ data: d }) => {
       if (d.share !== undefined) { lend(d); return; }
       took.push(d.took); if (d.round === round) busy = false; if (coming) { if (d.round === coming.round) coming.got = d; return; }
