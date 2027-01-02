@@ -1,0 +1,127 @@
+---
+// The app and App Store Connect link to this path: keep /gulitch/support/ as it is.
+// The answers state only what the app does.
+import GulitchLayout from '../../layouts/GulitchLayout.astro';
+
+// Empty: a notice stands there instead of a dead link.
+const INQUIRY_FORM_URL = '';
+
+const japanese = [
+  {
+    q: '音が出ません',
+    a: '三角のボタンを押すと鳴り始めます。縦の画面では右下、横の画面では左下にあります。音楽アプリの中では、音楽アプリの再生に合わせて鳴ります。それでも聞こえないときは、パーツの Mute と Solo、全体とパーツの Level を確かめてください。',
+  },
+  {
+    q: '手で割るには',
+    a: '鳴っている間に、画面の割れ目を押します。押している間はグリッチが続き、離すと終わります。パーツを選ぶと、そのパーツだけを割れます。',
+  },
+  {
+    q: 'MIDI のパッドや鍵盤で割れますか？',
+    a: '割れます。ノート番号 36（C1）で全体が、37 から 44 で 1 番目から 8 番目のパーツが割れます。強く叩くと強く割れ、モジュレーションホイールを上げると細かくなります。',
+  },
+  {
+    q: '自分の音を使うには',
+    a: '「＋ Sample」を押し、「Choose audio files」で選びます。音は 8 つに切り分けられて、ビートに入ります。読み込めるのは WAV、AIFF、MP3、M4A、FLAC、Ogg Vorbis です。20 秒より長いファイルは、先頭の 20 秒を使います。',
+  },
+  {
+    q: '読み込んだ音だけが大きすぎます',
+    a: 'そのパーツを選んで Sound を開き、Level を下げてください。ほかの音の大きさは変わりません。',
+  },
+  {
+    q: '気に入った音を残すには',
+    a: '音を変えると、プリセットの名前の横に「Keep」が出ます。押すと、今の音が新しいプリセットとして残ります。残したプリセットの名前をもう一度押すと、名前の変更、並べ替え、削除ができます。',
+  },
+  {
+    q: '音楽アプリの一覧に GuLitch が出てきません',
+    a: 'GuLitch を一度開いてから、音楽アプリを終了して開き直してください。AUv3 の音源（インストゥルメント）として出ます。',
+  },
+  {
+    q: '曲を保存すると、読み込んだサンプルも残りますか？',
+    a: '残ります。今の音と読み込んだサンプルを、曲の中に保存します。',
+  },
+  {
+    q: 'ほかのアプリに移っても鳴り続けます',
+    a: '鳴らしたまま移ると、そのまま鳴り続けます。止めるときは、GuLitch に戻って、鳴らしたときと同じボタンを押してください。',
+  },
+  {
+    q: '録音するには',
+    a: 'GuLitch には録音と書き出しの機能がありません。AUv3 に対応した音楽アプリの中で GuLitch を開き、音楽アプリで録音してください。',
+  },
+  {
+    q: '動作環境を教えてください',
+    a: 'iOS 17・iPadOS 17 以降の iPhone と iPad です。',
+  },
+];
+
+const english = [
+  {
+    q: 'There is no sound',
+    a: 'Press the triangle: bottom right when the screen is upright, bottom left when it is sideways. Inside a music app, GuLitch plays along with the transport of that app. If you still hear nothing, check Mute and Solo of each part, and the Level of the whole and of the parts.',
+  },
+  {
+    q: 'How do I break the beat by hand?',
+    a: 'While it plays, press the crack in the picture. The glitch goes on for as long as you hold it and ends when you let go. Choose a part to break only that part.',
+  },
+  {
+    q: 'Can I use MIDI pads or keys?',
+    a: 'Yes. Note 36 (C1) breaks the whole mix, and notes 37 to 44 break parts 1 to 8. Hit harder for a stronger break, and raise the modulation wheel for a finer one.',
+  },
+  {
+    q: 'How do I use my own sounds?',
+    a: 'Press "+ Sample", then "Choose audio files". Each file is cut into 8 slices and joins the beat. GuLitch reads WAV, AIFF, MP3, M4A, FLAC and Ogg Vorbis, and uses the first 20 seconds of a longer file.',
+  },
+  {
+    q: 'A sound I loaded is too loud',
+    a: 'Choose its part, open Sound and turn Level down. The others stay as loud as they were.',
+  },
+  {
+    q: 'How do I keep a sound I like?',
+    a: 'Once you change something, "Keep" appears beside the name of the preset. Press it to keep the sound as a new preset. Press the name of a preset you kept to rename, move or remove it.',
+  },
+  {
+    q: 'GuLitch is not in the list of my music app',
+    a: 'Open GuLitch once, then quit the music app and open it again. Look for it among the AUv3 instruments.',
+  },
+  {
+    q: 'Are my samples saved with the song?',
+    a: 'Yes. The song contains the current sound and the samples you loaded.',
+  },
+  {
+    q: 'It goes on playing when I switch to another app',
+    a: 'A beat that is playing goes on in the background. To stop it, return to GuLitch and press the button that started it.',
+  },
+  {
+    q: 'How do I record it?',
+    a: 'GuLitch does not record or export audio. Open it inside a music app that hosts AUv3 instruments and record it there.',
+  },
+  {
+    q: 'What do I need?',
+    a: 'An iPhone or iPad with iOS 17 or iPadOS 17 or later.',
+  },
+];
+---
+
+<GulitchLayout title="サポート" description="GuLitch のよくある質問とお問い合わせの窓口。Questions about GuLitch and how to contact us.">
+  <h1>サポート</h1>
+  <p class="date"><a href="#english">English</a></p>
+
+  <h2>よくある質問</h2>
+  {japanese.map((one) => <details><summary>{one.q}</summary><p>{one.a}</p></details>)}
+
+  <h2 id="contact">お問い合わせ</h2>
+  {INQUIRY_FORM_URL
+    ? <p>上の答えで解決しないときは、<a href={INQUIRY_FORM_URL}>お問い合わせフォーム</a>からご連絡ください。入力された情報は返信のためだけに使います。</p>
+    : <p>お問い合わせフォームは準備中です。</p>}
+
+  <section class="english" id="english" lang="en">
+    <h1>Support</h1>
+
+    <h2>Questions</h2>
+    {english.map((one) => <details><summary>{one.q}</summary><p>{one.a}</p></details>)}
+
+    <h2 id="contact-en">Contact</h2>
+    {INQUIRY_FORM_URL
+      ? <p>If this does not help, write to us through the <a href={INQUIRY_FORM_URL}>contact form</a>, in English or Japanese. What you enter is used only to reply to you.</p>
+      : <p>The contact form is being prepared.</p>}
+  </section>
+</GulitchLayout>
