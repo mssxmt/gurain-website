@@ -10,6 +10,26 @@ const metaDescription = 'GuRainグラニュラーシンセサイザーのリリ�
 
 const releases = [
   {
+    version: "v2.0.2",
+    title: "演奏中のプリセット変更",
+    date: "2027年1月2日（Mac 版）",
+    changes: [
+      "プリセットを替えると、前の音が次の音に重なりながら消えるようになりました。演奏の途中で替えても、音が途切れません",
+      "音源を読み込んだ時と、雲を消した時の雑音をなくしました",
+      "MIDI のチャンネルや入力を切り替えた時に、音が鳴り続けることがある問題を直しました",
+      "iPhone・iPad 版は、2.0.1 の修正も含めて、App Store の審査が終わりしだい公開します",
+    ],
+  },
+  {
+    version: "v2.0.1",
+    title: "プリセット xVARYN の修正",
+    date: "2027年1月1日（Mac 版）",
+    changes: [
+      "プリセット「xVARYN」が、一瞬だけ鳴って無音になる問題を直しました",
+      "直流成分を含むサンプルを読み込んでも、音が途切れなくなりました",
+    ],
+  },
+  {
     version: "v2.0.0",
     title: "湖の画面と、iPhone・iPad への対応",
     date: gurain.isReleased ? gurain.releaseDay : `${gurain.releaseDay} 公開予定`,
